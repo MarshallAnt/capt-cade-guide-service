@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 88" fill="none">
+  <rect x="8" y="16" width="56" height="56" rx="6" stroke="#E89B4F" stroke-width="2"/>
+  <path d="M22 50 36 28l14 22" stroke="#1FB6B6" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M28 50h16" stroke="#F4EFE8" stroke-width="2.2"/>
+  <text x="78" y="40" fill="#F4EFE8" font-family="Oswald, Arial Narrow, sans-serif" font-size="20" font-weight="700" letter-spacing="1.4">ESSENTIAL</text>
+  <text x="78" y="62" fill="#E89B4F" font-family="Oswald, Arial Narrow, sans-serif" font-size="18" font-weight="600" letter-spacing="3">CUSTOMZ</text>
+</svg>
