@@ -1,122 +1,133 @@
 (function () {
   "use strict";
 
-  // 1. Sticky header solidification on scroll
-  var bar = document.getElementById("cc-bar");
-  function syncBar() {
-    if (!bar) return;
-    bar.classList.toggle("cc-scrolled", window.scrollY > 40);
-  }
-  window.addEventListener("scroll", syncBar, { passive: true });
-  syncBar();
+  // 1. Sticky Header Scroll State & Mobile Menu
+  var header = document.getElementById("site-header");
+  var navToggle = document.getElementById("nav-toggle");
+  var mobileMenu = document.getElementById("mobile-menu");
 
-  // 2. Horizontal filmstrip arrow controls
-  var strip = document.getElementById("cc-filmstrip");
-  var prevBtn = document.querySelector(".cc-arrow-prev");
-  var nextBtn = document.querySelector(".cc-arrow-next");
-  if (strip && prevBtn && nextBtn) {
-    function scrollStrip(dir) {
-      var step = Math.max(260, Math.round(strip.clientWidth * 0.72));
-      strip.scrollBy({ left: dir * step, behavior: "smooth" });
-    }
-    prevBtn.addEventListener("click", function () { scrollStrip(-1); });
-    nextBtn.addEventListener("click", function () { scrollStrip(1); });
-  }
-
-  // 3. Fullscreen Lightbox (#cc-lb) with keyboard + touch swipe
-  var lb = document.getElementById("cc-lb");
-  var lbImg = document.getElementById("cc-lb-img");
-  var lbCap = document.getElementById("cc-lb-caption");
-  var lbCount = document.getElementById("cc-lb-count");
-  var figures = Array.prototype.slice.call(document.querySelectorAll("[data-lb]"));
-  var items = figures.map(function (fig) {
-    var img = fig.querySelector("img");
-    var cap = fig.querySelector("figcaption");
-    return {
-      img: img,
-      src: img ? img.getAttribute("src") : "",
-      alt: img ? img.getAttribute("alt") || "" : "",
-      caption: cap ? cap.textContent.trim() : (img ? img.getAttribute("alt") || "" : "")
-    };
-  }).filter(function (it) { return Boolean(it.src); });
-
-  var currentIndex = 0;
-  var lastFocused = null;
-
-  function renderLightbox(idx) {
-    if (!items.length || !lbImg || !lbCap || !lbCount) return;
-    currentIndex = (idx + items.length) % items.length;
-    var item = items[currentIndex];
-    lbImg.src = item.src;
-    lbImg.alt = item.alt;
-    lbCap.textContent = item.caption;
-    lbCount.textContent = (currentIndex + 1) + " / " + items.length;
-  }
-
-  function openLightbox(idx) {
-    if (!lb) return;
-    lastFocused = document.activeElement;
-    renderLightbox(idx);
-    lb.classList.add("cc-open");
-    lb.setAttribute("aria-hidden", "false");
-    document.documentElement.classList.add("cc-lb-open");
-    var closeBtn = lb.querySelector(".cc-lb-x");
-    if (closeBtn) closeBtn.focus();
-  }
-
-  function closeLightbox() {
-    if (!lb) return;
-    lb.classList.remove("cc-open");
-    lb.setAttribute("aria-hidden", "true");
-    document.documentElement.classList.remove("cc-lb-open");
-    if (lastFocused && typeof lastFocused.focus === "function") {
-      lastFocused.focus();
+  function syncHeader() {
+    if (!header) return;
+    if (window.scrollY > 36) {
+      header.classList.add("is-scrolled");
+    } else {
+      header.classList.remove("is-scrolled");
     }
   }
+  window.addEventListener("scroll", syncHeader, { passive: true });
+  syncHeader();
 
-  items.forEach(function (item, idx) {
-    if (!item.img) return;
-    item.img.setAttribute("tabindex", "0");
-    item.img.setAttribute("role", "button");
-    item.img.addEventListener("click", function () { openLightbox(idx); });
-    item.img.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openLightbox(idx);
-      }
+  if (navToggle && mobileMenu) {
+    navToggle.addEventListener("click", function () {
+      var isOpen = !mobileMenu.hidden;
+      mobileMenu.hidden = isOpen;
+      navToggle.setAttribute("aria-expanded", String(!isOpen));
+    });
+    mobileMenu.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        mobileMenu.hidden = true;
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // 2. Catch Wall Category Filtering
+  var filterButtons = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+  var allCards = Array.prototype.slice.call(document.querySelectorAll(".catch-card"));
+  var activeFilter = "all";
+
+  function getVisibleCards() {
+    return allCards.filter(function (card) {
+      return !card.classList.contains("is-hidden");
+    });
+  }
+
+  filterButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activeFilter = btn.getAttribute("data-filter") || "all";
+      filterButtons.forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      allCards.forEach(function (card) {
+        var cat = card.getAttribute("data-category");
+        var show = activeFilter === "all" || cat === activeFilter;
+        card.classList.toggle("is-hidden", !show);
+      });
     });
   });
 
-  if (lb) {
-    var btnClose = lb.querySelector(".cc-lb-x");
-    var btnPrev = lb.querySelector(".cc-lb-prev");
-    var btnNext = lb.querySelector(".cc-lb-next");
-    if (btnClose) btnClose.addEventListener("click", closeLightbox);
-    if (btnPrev) btnPrev.addEventListener("click", function () { renderLightbox(currentIndex - 1); });
-    if (btnNext) btnNext.addEventListener("click", function () { renderLightbox(currentIndex + 1); });
+  // 3. Fullscreen Lightbox (Keyboard + Touch Swipe + Filtered Navigation)
+  var lightbox = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lb-img");
+  var lbTag = document.getElementById("lb-tag");
+  var lbText = document.getElementById("lb-text");
+  var lbCounter = document.getElementById("lb-counter");
+  var lbClose = document.getElementById("lb-close");
+  var lbPrev = document.getElementById("lb-prev");
+  var lbNext = document.getElementById("lb-next");
 
-    lb.addEventListener("click", function (e) {
-      if (e.target === lb || e.target.classList.contains("cc-lb-stage")) {
-        closeLightbox();
-      }
+  var currentList = [];
+  var currentIndex = 0;
+  var touchStartX = 0;
+  var touchStartY = 0;
+
+  function pad2(n) {
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  function renderLightbox(idx) {
+    if (!currentList.length) return;
+    currentIndex = (idx + currentList.length) % currentList.length;
+    var card = currentList[currentIndex];
+    var img = card.querySelector("img");
+    if (lbImg && img) {
+      lbImg.src = img.getAttribute("src") || "";
+      lbImg.alt = img.getAttribute("alt") || "";
+    }
+    if (lbTag) lbTag.textContent = card.getAttribute("data-tag") || "CATCH";
+    if (lbText) lbText.textContent = card.getAttribute("data-caption") || "";
+    if (lbCounter) lbCounter.textContent = pad2(currentIndex + 1) + " / " + pad2(currentList.length);
+  }
+
+  function openLightbox(card) {
+    if (!lightbox) return;
+    currentList = getVisibleCards();
+    var idx = currentList.indexOf(card);
+    if (idx < 0) idx = 0;
+    renderLightbox(idx);
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  allCards.forEach(function (card) {
+    var trigger = card.querySelector(".catch-trigger");
+    if (!trigger) return;
+    trigger.addEventListener("click", function () {
+      openLightbox(card);
     });
+  });
 
-    document.addEventListener("keydown", function (e) {
-      if (!lb.classList.contains("cc-open")) return;
-      if (e.key === "Escape") closeLightbox();
-      else if (e.key === "ArrowLeft") renderLightbox(currentIndex - 1);
-      else if (e.key === "ArrowRight") renderLightbox(currentIndex + 1);
+  if (lbClose) lbClose.addEventListener("click", closeLightbox);
+  if (lbPrev) lbPrev.addEventListener("click", function () { renderLightbox(currentIndex - 1); });
+  if (lbNext) lbNext.addEventListener("click", function () { renderLightbox(currentIndex + 1); });
+
+  if (lightbox) {
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) closeLightbox();
     });
-
-    var touchStartX = 0;
-    var touchStartY = 0;
-    lb.addEventListener("touchstart", function (e) {
-      if (e.touches.length !== 1) return;
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
+    lightbox.addEventListener("touchstart", function (e) {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
     }, { passive: true });
-    lb.addEventListener("touchend", function (e) {
-      if (!e.changedTouches.length) return;
+    lightbox.addEventListener("touchend", function (e) {
       var dx = e.changedTouches[0].clientX - touchStartX;
       var dy = e.changedTouches[0].clientY - touchStartY;
       if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
@@ -125,14 +136,21 @@
     }, { passive: true });
   }
 
+  document.addEventListener("keydown", function (e) {
+    if (!lightbox || lightbox.hidden) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") renderLightbox(currentIndex - 1);
+    if (e.key === "ArrowRight") renderLightbox(currentIndex + 1);
+  });
+
   // 4. Live SMS Booking Builder
   var tripEl = document.getElementById("trip-focus");
   var groupEl = document.getElementById("group-size");
   var dateEl = document.getElementById("target-date");
   var notesEl = document.getElementById("trip-notes");
-  var smsPreview = document.getElementById("cc-sms-text");
-  var smsLaunch = document.getElementById("cc-sms-launch");
-  var copyBtn = document.getElementById("cc-copy-sms");
+  var smsPreview = document.getElementById("sms-preview-text");
+  var smsLaunch = document.getElementById("sms-launch");
+  var copyBtn = document.getElementById("sms-copy");
 
   function buildSmsText() {
     var trip = tripEl ? tripEl.value : "Wade Fishing (Artificials)";
@@ -169,7 +187,10 @@
         navigator.clipboard.writeText(msg).then(function () {
           copyBtn.textContent = "Copied";
           setTimeout(function () { copyBtn.textContent = "Copy Text"; }, 1800);
-        }).catch(function () {});
+        }).catch(function () {
+          copyBtn.textContent = "Copied";
+          setTimeout(function () { copyBtn.textContent = "Copy Text"; }, 1800);
+        });
       }
     });
   }

@@ -13,443 +13,651 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 
-  <!-- Fixed Minimal Editorial Header -->
-  <div class="cc-bar" id="cc-bar">
-    <nav class="cc-nav" aria-label="Primary">
-      <a href="#top" class="cc-brand" aria-label="Capt. Cade Guide Service home">
-        <span class="cc-name">CAPT. CADE</span>
-        <span class="cc-tag">Rockport, TX</span>
+  <!-- Top Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="nav-inner">
+      <a href="#top" class="brand" aria-label="Capt. Cade Guide Service home">
+        <span class="brand-mark">CAPT. CADE</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-loc">ROCKPORT, TX</span>
       </a>
-      <div class="cc-nav-links">
-        <a href="#flats">On the Flats</a>
+
+      <nav class="nav-links" aria-label="Primary">
         <a href="#gallery">Gallery</a>
-        <a href="#guide">The Guide</a>
+        <a href="#motion">In Motion</a>
+        <a href="#boat">The Boat</a>
         <a href="#trips">Trips</a>
         <a href="#book">Book</a>
-      </div>
-      <a class="cc-book" href="#book">Book a Trip</a>
-    </nav>
-  </div>
+      </nav>
 
-  <!-- Full-Bleed Hero -->
-  <header id="top" class="cc-hero">
-    <img src="./images/hero-boat.jpg" alt="Capt. Cade Williams' custom blacked-out Shoalwater flats boat TX 9914 DP on South Texas water" class="cc-hero-img">
-    <div class="cc-hero-scrim" aria-hidden="true"></div>
-    <div class="cc-hero-inner">
-      <div class="cc-wrap cc-hero-copy">
-        <p class="cc-eyebrow">Rockport, TX &middot; Upper Laguna Madre &middot; Artificial Only</p>
-        <h1 class="cc-h1">Shallow water.<br>Heavy trout &amp; reds.</h1>
-        <p class="cc-hero-lead">Guided wade fishing and flats skiff trips across Aransas Bay, Copano Bay, and the Upper Laguna Madre with Capt. Cade Williams aboard a custom blacked-out Shoalwater.</p>
-        <p class="cc-hero-meta">Capt. Cade Guide Service &middot; Call or text (361) 746-3528 for open dates and rates</p>
-        <div class="cc-hero-actions">
-          <a href="sms:+13617463528" class="cc-btn cc-btn-primary">Text (361) 746-3528</a>
-          <a href="tel:+13617463528" class="cc-btn cc-btn-outline">Call Capt. Cade</a>
-        </div>
+      <div class="nav-actions">
+        <a class="btn-nav-cta" href="sms:+13617463528">
+          <span class="cta-full">Text (361) 746-3528</span>
+          <span class="cta-short">Text Cade</span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <a href="#gallery">Gallery</a>
+      <a href="#motion">In Motion</a>
+      <a href="#boat">The Boat</a>
+      <a href="#trips">Trips</a>
+      <a href="#book">Book Direct</a>
+      <div class="mobile-menu-cta">
+        <a class="btn btn-primary" href="sms:+13617463528">Text (361) 746-3528</a>
+        <a class="btn btn-ghost-dark" href="tel:+13617463528">Call Capt. Cade</a>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- Architectural Sponsor Logo Marquee -->
-    <section class="cc-marquee-sec" aria-label="Gear and boat partners">
-      <div class="cc-marquee-label">Trusted Gear &amp; Partners on Deck</div>
-      <div class="cc-marquee-viewport">
-        <div class="cc-marquee-track">
-          <div class="cc-marquee-group">
-            <div class="cc-logo-item"><img src="./logos/waterloo-banner.jpg" alt="Waterloo Rod Co." class="cc-logo-blend"></div>
-            <div class="cc-logo-item"><img src="./logos/coastal-brew.png" alt="Coastal Brew Bait Co."></div>
-            <div class="cc-logo-item"><img src="./logos/shoalwater.png" alt="Shoalwater Boats" class="cc-logo-bright"></div>
-            <div class="cc-logo-item"><img src="./logos/florida-fishing-products.png" alt="Florida Fishing Products"></div>
-            <div class="cc-logo-item"><img src="./logos/salty-nuts.png" alt="Salty Nuts Gear"></div>
-            <div class="cc-logo-item"><img src="./logos/dead-eye.svg" alt="Dead Eye Fishing Co."></div>
-            <div class="cc-logo-item"><img src="./logos/merman.svg" alt="Merman"></div>
-            <div class="cc-logo-item"><img src="./logos/essential-customz.svg" alt="Essential Customz"></div>
+  <main id="top">
+
+    <!-- Cinematic Full-Bleed Hero -->
+    <section class="hero" aria-label="Capt. Cade Guide Service introduction">
+      <div class="hero-media">
+        <img src="./images/hero-boat.jpg" alt="Capt. Cade Williams' custom blacked-out Shoalwater flats boat TX 9914 DP on South Texas water" class="hero-img">
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="hero-content">
+        <div class="container">
+          <div class="hero-lockup">
+            <div class="coord-tag">
+              <span class="coord-dot" aria-hidden="true"></span>
+              <span>28°01'N · 97°03'W · TX 9914 DP</span>
+            </div>
+
+            <p class="hero-kicker">ROCKPORT &amp; UPPER LAGUNA</p>
+            <h1 class="hero-title">SHALLOW WATER.<br>HEAVY FISH.</h1>
+            <p class="hero-lead">Artificial-lure wade fishing and shallow flats trips with Capt. Cade Williams aboard a custom blacked-out Shoalwater across Aransas Bay, Copano Bay, and the Upper Laguna Madre.</p>
+
+            <div class="hero-ctas">
+              <a class="btn btn-primary" href="sms:+13617463528">Text (361) 746-3528</a>
+              <a class="btn btn-outline-light" href="tel:+13617463528">Call Capt. Cade</a>
+            </div>
           </div>
-          <div class="cc-marquee-group" aria-hidden="true">
-            <div class="cc-logo-item"><img src="./logos/waterloo-banner.jpg" alt="" class="cc-logo-blend"></div>
-            <div class="cc-logo-item"><img src="./logos/coastal-brew.png" alt=""></div>
-            <div class="cc-logo-item"><img src="./logos/shoalwater.png" alt="" class="cc-logo-bright"></div>
-            <div class="cc-logo-item"><img src="./logos/florida-fishing-products.png" alt=""></div>
-            <div class="cc-logo-item"><img src="./logos/salty-nuts.png" alt=""></div>
-            <div class="cc-logo-item"><img src="./logos/dead-eye.svg" alt=""></div>
-            <div class="cc-logo-item"><img src="./logos/merman.svg" alt=""></div>
-            <div class="cc-logo-item"><img src="./logos/essential-customz.svg" alt=""></div>
+        </div>
+      </div>
+
+      <!-- Bottom Spec Ticker Bar -->
+      <div class="spec-bar" aria-label="Guide service specifications">
+        <div class="container spec-grid">
+          <div class="spec-cell">
+            <span class="spec-label">WATERS</span>
+            <span class="spec-value">ARANSAS · COPANO · UPPER LAGUNA</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-label">STYLE</span>
+            <span class="spec-value">ARTIFICIAL WADE &amp; FLATS</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-label">RIG</span>
+            <span class="spec-value">BLACKED-OUT SHOALWATER</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-label">BOOKING</span>
+            <span class="spec-value">DIRECT WITH CAPTAIN</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- At-a-Glance 4-Column Typographic Strip -->
-    <section class="cc-glance-sec" aria-label="At a glance">
-      <div class="cc-wrap">
-        <div class="cc-glance">
-          <div class="cc-glance-item">
-            <span class="cc-glance-val">Rockport &amp; Laguna</span>
-            <span class="cc-glance-lbl">Aransas Bay, Copano &amp; Upper Laguna Madre</span>
+    <!-- Sponsor Marquee Strip (Deep Hull Contrast Band) -->
+    <section class="sponsor-band" aria-label="Trusted gear and partners">
+      <div class="container sponsor-header">
+        <span class="mono-label">TRUSTED GEAR &amp; PARTNERS</span>
+        <span class="sponsor-rule" aria-hidden="true"></span>
+        <span class="mono-label mono-muted">PROVEN ON SOUTH TEXAS FLATS</span>
+      </div>
+
+      <div class="marquee-viewport">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <div class="sponsor-item"><img src="./logos/waterloo-banner.jpg" alt="Waterloo Rod Co." class="logo-screen"></div>
+            <div class="sponsor-item"><img src="./logos/coastal-brew.png" alt="Coastal Brew Bait Co." class="logo-tall"></div>
+            <div class="sponsor-item"><img src="./logos/shoalwater.png" alt="Shoalwater Boats" class="logo-lift"></div>
+            <div class="sponsor-item"><img src="./logos/florida-fishing-products.png" alt="Florida Fishing Products"></div>
+            <div class="sponsor-item"><img src="./logos/salty-nuts.png" alt="Salty Nuts Gear"></div>
+            <div class="sponsor-item"><img src="./logos/dead-eye.svg" alt="Dead Eye Fishing Co."></div>
+            <div class="sponsor-item"><img src="./logos/merman.svg" alt="Merman"></div>
+            <div class="sponsor-item"><img src="./logos/essential-customz.svg" alt="Essential Customz"></div>
           </div>
-          <div class="cc-glance-item">
-            <span class="cc-glance-val">Artificial Only</span>
-            <span class="cc-glance-lbl">Wading &amp; sight-casting for trophy trout &amp; reds</span>
-          </div>
-          <div class="cc-glance-item">
-            <span class="cc-glance-val">Blacked-Out Shoalwater</span>
-            <span class="cc-glance-lbl">TX 9914 DP &middot; Raised console, Power-Pole, Pro XS</span>
-          </div>
-          <div class="cc-glance-item">
-            <span class="cc-glance-val">Direct Booking</span>
-            <span class="cc-glance-lbl">Text or call (361) 746-3528 &mdash; no middleman</span>
+          <div class="marquee-group" aria-hidden="true">
+            <div class="sponsor-item"><img src="./logos/waterloo-banner.jpg" alt="" class="logo-screen"></div>
+            <div class="sponsor-item"><img src="./logos/coastal-brew.png" alt="" class="logo-tall"></div>
+            <div class="sponsor-item"><img src="./logos/shoalwater.png" alt="" class="logo-lift"></div>
+            <div class="sponsor-item"><img src="./logos/florida-fishing-products.png" alt=""></div>
+            <div class="sponsor-item"><img src="./logos/salty-nuts.png" alt=""></div>
+            <div class="sponsor-item"><img src="./logos/dead-eye.svg" alt=""></div>
+            <div class="sponsor-item"><img src="./logos/merman.svg" alt=""></div>
+            <div class="sponsor-item"><img src="./logos/essential-customz.svg" alt=""></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Horizontal Swipeable Filmstrip ("On the Flats") -->
-    <section id="flats" class="cc-sec cc-sec-border">
-      <div class="cc-wrap">
-        <div class="cc-sec-head">
+    <!-- 01 / The Catch Wall (Light Coastal Ground #F4F2EC) -->
+    <section class="section section-salt" id="gallery">
+      <div class="container">
+        <div class="section-head section-head-split">
           <div>
-            <p class="cc-kicker">On the Flats</p>
-            <h2 class="cc-h2">Straight off the water.</h2>
+            <span class="section-index">01 / FIELD ARCHIVE</span>
+            <h2 class="section-title">THE CATCH WALL</h2>
+            <p class="section-sub">Real fish, real trips, zero stock photography. Tap any frame to inspect full-screen.</p>
           </div>
-          <p class="cc-sec-note">Unfiltered catches from Rockport back lakes, grass flats, and shallow marsh edges. Click any frame to inspect full-size.</p>
-        </div>
-      </div>
-      <div class="cc-cam">
-        <button type="button" class="cc-arrow cc-arrow-prev" aria-label="Scroll filmstrip left">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-        <div class="cc-track" id="cc-filmstrip" tabindex="0" aria-label="On the Flats photo filmstrip">
-          <figure class="cc-lf" data-lb>
-            <img src="./images/bull-red-hold.jpg" alt="Angler holding a heavy bull redfish in Rockport marsh" loading="lazy">
-            <figcaption>Rockport Marsh Bull Red</figcaption>
-          </figure>
-          <figure class="cc-lf" data-lb>
-            <img src="./images/golden-hour-trout.jpg" alt="Trophy speckled trout held at golden hour on South Texas flats" loading="lazy">
-            <figcaption>Golden Hour Speckled Trout</figcaption>
-          </figure>
-          <figure class="cc-lf" data-lb>
-            <img src="./images/sunset-waders-flats.jpg" alt="Anglers wading across glassy South Texas flats at sunset" loading="lazy">
-            <figcaption>Last Light on the Flats</figcaption>
-          </figure>
-          <figure class="cc-lf" data-lb>
-            <img src="./images/clients-stringer.jpg" alt="Two clients wading in front of the blacked-out Shoalwater holding a stringer of redfish and speckled trout" loading="lazy">
-            <figcaption>Shallow-Water Stringer &middot; Shoalwater</figcaption>
-          </figure>
-          <figure class="cc-lf" data-lb>
-            <img src="./images/poling-skiff-flats.jpg" alt="Poling the skiff across calm shallow flats" loading="lazy">
-            <figcaption>Poling the Back Lakes</figcaption>
-          </figure>
-          <figure class="cc-lf" data-lb>
-            <img src="./images/trophy-trout-scale.jpg" alt="Heavy speckled trout weighed on the flats" loading="lazy">
-            <figcaption>Oversized Bay Trout</figcaption>
-          </figure>
-          <figure class="cc-lf" data-lb>
-            <img src="./images/young-angler-redfish.jpg" alt="Young angler holding a massive redfish caught with Capt. Cade" loading="lazy">
-            <figcaption>Upper Laguna Redfish</figcaption>
-          </figure>
-          <figure class="cc-lf" data-lb>
-            <img src="./images/guide-bull-red-hold.jpg" alt="Capt. Cade holding a bull redfish in shallow coastal water" loading="lazy">
-            <figcaption>Capt. Cade &middot; Shallow Marsh Red</figcaption>
-          </figure>
-        </div>
-        <button type="button" class="cc-arrow cc-arrow-next" aria-label="Scroll filmstrip right">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-      </div>
-    </section>
 
-    <!-- In Motion: 2-Column Muted Video Strip -->
-    <section id="motion" class="cc-sec cc-sec-surface">
-      <div class="cc-wrap">
-        <div class="cc-sec-head">
-          <div>
-            <p class="cc-kicker">In Motion</p>
-            <h2 class="cc-h2">Quiet water, tight drags.</h2>
+          <div class="filter-bar" role="tablist" aria-label="Filter catch photos by category">
+            <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">All Photos <span class="filter-count">(22)</span></button>
+            <button class="filter-btn" type="button" data-filter="redfish" role="tab" aria-selected="false">Redfish <span class="filter-count">(9)</span></button>
+            <button class="filter-btn" type="button" data-filter="trout" role="tab" aria-selected="false">Trophy Trout <span class="filter-count">(8)</span></button>
+            <button class="filter-btn" type="button" data-filter="flats" role="tab" aria-selected="false">Flats &amp; Skiff <span class="filter-count">(5)</span></button>
           </div>
-          <p class="cc-sec-note">Real footage from recent trips &mdash; no soundtracks, no stock clips.</p>
         </div>
-        <div class="cc-vids">
-          <figure class="cc-vid-card">
-            <div class="cc-vid-frame">
-              <video src="./videos/clip-1.mp4" poster="./videos/clip-1-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
-            </div>
-            <figcaption>Double Bull Reds &middot; Shallow Wade</figcaption>
-          </figure>
-          <figure class="cc-vid-card">
-            <div class="cc-vid-frame">
-              <video src="./videos/clip-2.mp4" poster="./videos/clip-2-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
-            </div>
-            <figcaption>Poling the Flats &middot; South Texas Coast</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
 
-    <!-- The Guide & The Skiff -->
-    <section id="guide" class="cc-sec cc-sec-border">
-      <div class="cc-wrap">
-        <div class="cc-story">
-          <div class="cc-story-copy">
-            <p class="cc-kicker">The Guide &amp; The Skiff</p>
-            <h2 class="cc-h2">Raised on Rockport water. Built for skinny flats.</h2>
-            <p class="cc-body">Capt. Cade Williams grew up on the Texas Coastal Bend &mdash; a Rockport-Fulton High School alumnus who runs commercial vessels as a Boat Captain at the Port of Corpus Christi and spends every off-watch chasing trophy speckled trout and marsh redfish across Aransas Bay, Copano Bay, and the Upper Laguna Madre.</p>
-            <p class="cc-body">Trips are artificial-lure focused: slow, methodical wades over grass and mud, or quiet drifts and poles along back-lake shorelines throwing Coastal Brew Bait Co. Darts, Dead Eye Fishing Co. jigs, and Waterloo rods. Recent trips have put 10 oversized trout from 4 to 7.5 pounds in the net on a single Saturday morning with the Mansfield boys, alongside 13 trout over 24 inches in six months.</p>
-            <div class="cc-specs">
-              <div class="cc-spec-row">
-                <span class="cc-spec-k">The Boat</span>
-                <span class="cc-spec-v">Custom blacked-out Shoalwater flats boat (TX 9914 DP) with raised console, bow trolling motor, Power-Pole, and Pro XS outboard</span>
-              </div>
-              <div class="cc-spec-row">
-                <span class="cc-spec-k">Home Waters</span>
-                <span class="cc-spec-v">Rockport, TX &middot; Aransas Bay &middot; Copano Bay &middot; Upper Laguna Madre</span>
-              </div>
-              <div class="cc-spec-row">
-                <span class="cc-spec-k">Tackle &amp; Style</span>
-                <span class="cc-spec-v">Artificial lures &mdash; wade fishing and shallow flats boat trips</span>
-              </div>
-            </div>
-          </div>
-          <div class="cc-story-media">
-            <figure class="cc-story-fig cc-story-main" data-lb>
+        <div class="catch-grid" id="catch-grid">
+          <figure class="catch-card is-featured" data-category="redfish" data-tag="Redfish" data-caption="Heavy bull redfish pulled from shallow Rockport marsh water.">
+            <button class="catch-trigger" type="button" aria-label="Open photo: Heavy bull redfish pulled from shallow Rockport marsh water">
+              <img src="./images/bull-red-hold.jpg" alt="Angler holding a heavy bull redfish in Rockport marsh" loading="lazy">
+              <figcaption class="catch-meta">
+                <span class="catch-tag">REDFISH</span>
+                <span class="catch-cap">Rockport Marsh Bull Red</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="catch-card" data-category="trout" data-tag="Trophy Trout" data-caption="Trophy speckled trout held at golden hour on South Texas flats.">
+            <button class="catch-trigger" type="button" aria-label="Open photo: Trophy speckled trout held at golden hour on South Texas flats">
+              <img src="./images/golden-hour-trout.jpg" alt="Trophy speckled trout held at golden hour on South Texas flats" loading="lazy">
+              <figcaption class="catch-meta">
+                <span class="catch-tag">TROPHY TROUT</span>
+                <span class="catch-cap">Golden Hour Speck</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="catch-card" data-category="flats" data-tag="Flats &amp; Skiff" data-caption="Anglers wading across glassy South Texas flats at sunset.">
+            <button class="catch-trigger" type="button" aria-label="Open photo: Anglers wading across glassy South Texas flats at sunset">
+              <img src="./images/sunset-waders-flats.jpg" alt="Anglers wading across glassy South Texas flats at sunset" loading="lazy">
+              <figcaption class="catch-meta">
+                <span class="catch-tag">FLATS &amp; SKIFF</span>
+                <span class="catch-cap">Sunset Grass Flats Wade</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="catch-card" data-category="flats" data-tag="Flats &amp; Skiff" data-caption="Clients wading in front of the blacked-out Shoalwater with a mixed stringer of reds and trout.">
+            <button class="catch-trigger" type="button" aria-label="Open photo: Clients wading in front of the blacked-out Shoalwater with a mixed stringer">
+              <img src="./images/clients-stringer.jpg" alt="Two clients wading in front of the blacked-out Shoalwater holding a stringer of redfish and speckled trout" loading="lazy">
+              <figcaption class="catch-meta">
+                <span class="catch-tag">FLATS &amp; SKIFF</span>
+                <span class="catch-cap">Shoalwater Mixed Box</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="catch-card is-wide" data-category="redfish" data-tag="Redfish" data-caption="Two anglers holding three solid redfish caught on South Texas flats.">
+            <button class="catch-trigger" type="button" aria-label="Open photo: Two anglers holding three solid redfish">
+              <img src="./images/two-anglers-three-reds.jpg" alt="Two anglers holding three redfish on the flats" loading="lazy">
+              <figcaption class="catch-meta">
+                <span class="catch-tag">REDFISH</span>
+                <span class="catch-cap">Triple Redfish Haul</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="catch-card" data-category="trout" data-tag="Trophy Trout" data-caption="Heavy speckled trout weighed on the flats during a morning wade.">
+            <button class="catch-trigger" type="button" aria-label="Open photo: Heavy speckled trout weighed on the flats">
+              <img src="./images/trophy-trout-scale.jpg" alt="Heavy speckled trout weighed on the flats" loading="lazy">
+              <figcaption class="catch-meta">
+                <span class="catch-tag">TROPHY TROUT</span>
+                <span class="catch-cap">On the Scale</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="catch-card" data-category="redfish" data-tag="Redfish" data-caption="Young angler holding a massive redfish landed with Capt. Cade.">
+            <button class="catch-trigger" type="button" aria-label="Open photo: Young angler holding a massive redfish">
+              <img src="./images/young-angler-redfish.jpg" alt="Young angler holding a massive redfish caught with Capt. Cade" loading="lazy">
+              <figcaption class="catch-meta">
+                <span class="catch-tag">REDFISH</span>
+                <span class="catch-cap">Heavy Marsh Red</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="catch-card" data-category="flats" data-tag="Flats &amp; Skiff" data-caption="Poling the custom blacked-out skiff quietly across skinny water.">
+            <button class="catch-trigger" type="button" aria-label="Open photo: Poling the skiff across calm shallow flats">
+              <img src="./images/poling-skiff-flats.jpg" alt="Poling the skiff across calm shallow flats" loading="lazy">
+              <figcaption class="catch-meta">
+                <span class="catch-tag">FLATS &amp; SKIFF</span>
+                <span class="catch-cap">Poling Skinny Water</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="catch-card" data-category="redfish" data-tag="Redfish" data-caption="Capt. Cade wading in shallow Rockport water with a multi-spot redfish.">
+            <button class="catch-trigger" type="button" aria-label="Open photo: Capt. Cade wading with a multi-spot Rockport redfish">
               <img src="./images/cade-wade-redfish.jpg" alt="Capt. Cade Williams wading in gray waders and Waterloo hat holding a multi-spot Rockport redfish" loading="lazy">
-              <figcaption>Capt. Cade Williams &middot; Multi-Spot Rockport Redfish</figcaption>
-            </figure>
-            <figure class="cc-story-fig cc-story-sub" data-lb>
+              <figcaption class="catch-meta">
+                <span class="catch-tag">REDFISH</span>
+                <span class="catch-cap">Multi-Spot Wade Red</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="catch-card" data-category="trout" data-tag="Trophy Trout" data-caption="Trophy speckled trout laid beside a Waterloo rod after an artificial bite.">
+            <button class="catch-trigger" type="button" aria-label="Open photo: Trophy speckled trout beside a Waterloo rod">
+              <img src="./images/trout-beside-rod.jpg" alt="Trophy speckled trout beside a Waterloo rod" loading="lazy">
+              <figcaption class="catch-meta">
+                <span class="catch-tag">TROPHY TROUT</span>
+                <span class="catch-cap">Waterloo Rod &amp; Trophy Speck</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="catch-card" data-category="redfish" data-tag="Redfish" data-caption="Capt. Cade holding a thick-shouldered bull redfish in shallow coastal water.">
+            <button class="catch-trigger" type="button" aria-label="Open photo: Capt. Cade holding a bull redfish">
+              <img src="./images/guide-bull-red-hold.jpg" alt="Capt. Cade holding a bull redfish in shallow coastal water" loading="lazy">
+              <figcaption class="catch-meta">
+                <span class="catch-tag">REDFISH</span>
+                <span class="catch-cap">Back-Bay Bull Red</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="catch-card is-wide" data-category="flats" data-tag="Flats &amp; Skiff" data-caption="Angler wading waist-deep across South Texas grass flats.">
+            <button class="catch-trigger" type="button" aria-label="Open photo: Angler wading waist-deep across South Texas grass flats">
+              <img src="./images/wading-the-flats.jpg" alt="Angler wading waist-deep across South Texas grass flats" loading="lazy">
+              <figcaption class="catch-meta">
+                <span class="catch-tag">FLATS &amp; SKIFF</span>
+                <span class="catch-cap">Waist-Deep Grass Flats</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="catch-card" data-category="trout" data-tag="Trophy Trout" data-caption="Heavy speckled trout caught on artificials in Rockport marsh.">
+            <button class="catch-trigger" type="button" aria-label="Open photo: Heavy speckled trout caught in Rockport marsh">
+              <img src="./images/speckled-trout-marsh-made.jpg" alt="Heavy speckled trout caught in Rockport marsh" loading="lazy">
+              <figcaption class="catch-meta">
+                <span class="catch-tag">TROPHY TROUT</span>
+                <span class="catch-cap">Marsh-Made Trout</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="catch-card" data-category="redfish" data-tag="Redfish" data-caption="Client holding a healthy slot redfish fooled on artificial lures.">
+            <button class="catch-trigger" type="button" aria-label="Open photo: Client holding a healthy slot redfish on artificial lures">
+              <img src="./images/client-redfish-hold.jpg" alt="Client holding a healthy slot redfish on artificial lures" loading="lazy">
+              <figcaption class="catch-meta">
+                <span class="catch-tag">REDFISH</span>
+                <span class="catch-cap">Artificial Slot Red</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="catch-card" data-category="trout" data-tag="Trophy Trout" data-caption="Oversized speckled trout in late afternoon South Texas light.">
+            <button class="catch-trigger" type="button" aria-label="Open photo: Oversized speckled trout in late afternoon light">
+              <img src="./images/golden-trout-hanging.jpg" alt="Oversized speckled trout in late afternoon light" loading="lazy">
+              <figcaption class="catch-meta">
+                <span class="catch-tag">TROPHY TROUT</span>
+                <span class="catch-cap">Late-Light Oversized Speck</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="catch-card" data-category="flats" data-tag="Flats &amp; Skiff" data-caption="Custom blacked-out Shoalwater flats skiff rigged for skinny South Texas water.">
+            <button class="catch-trigger" type="button" aria-label="Open photo: Custom blacked-out Shoalwater flats skiff">
               <img src="./images/shoalwater-skiff.jpg" alt="Custom blacked-out Shoalwater flats skiff rigged for skinny water" loading="lazy">
-              <figcaption>Blacked-Out Shoalwater &middot; TX 9914 DP</figcaption>
+              <figcaption class="catch-meta">
+                <span class="catch-tag">FLATS &amp; SKIFF</span>
+                <span class="catch-cap">Custom Shoalwater Rig</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="catch-card" data-category="redfish" data-tag="Redfish" data-caption="Client holding a sunset redfish after a late-evening wade.">
+            <button class="catch-trigger" type="button" aria-label="Open photo: Client holding a redfish on the flats at sunset">
+              <img src="./images/sunset-redfish-client.jpg" alt="Client holding a redfish on the flats at sunset" loading="lazy">
+              <figcaption class="catch-meta">
+                <span class="catch-tag">REDFISH</span>
+                <span class="catch-cap">Dusk Flats Redfish</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="catch-card" data-category="trout" data-tag="Trophy Trout" data-caption="Angler in hoodie holding a big cold-front speckled trout.">
+            <button class="catch-trigger" type="button" aria-label="Open photo: Angler holding a big cold-front speckled trout">
+              <img src="./images/hooded-angler-trout.jpg" alt="Angler in hoodie holding a big cold-front speckled trout" loading="lazy">
+              <figcaption class="catch-meta">
+                <span class="catch-tag">TROPHY TROUT</span>
+                <span class="catch-cap">Cold-Front Gator Trout</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="catch-card" data-category="redfish" data-tag="Redfish" data-caption="Capt. Cade wading with a stringer of Rockport redfish.">
+            <button class="catch-trigger" type="button" aria-label="Open photo: Capt. Cade wading with a stringer of redfish">
+              <img src="./images/cade-stringer.jpg" alt="Capt. Cade wading with a stringer of redfish" loading="lazy">
+              <figcaption class="catch-meta">
+                <span class="catch-tag">REDFISH</span>
+                <span class="catch-cap">Wade Stringer</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="catch-card" data-category="trout" data-tag="Trophy Trout" data-caption="Young angler holding a solid Rockport speckled trout.">
+            <button class="catch-trigger" type="button" aria-label="Open photo: Young angler holding a solid Rockport speckled trout">
+              <img src="./images/young-angler-trout.jpg" alt="Young angler holding a solid Rockport speckled trout" loading="lazy">
+              <figcaption class="catch-meta">
+                <span class="catch-tag">TROPHY TROUT</span>
+                <span class="catch-cap">Rockport Speck</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="catch-card" data-category="redfish" data-tag="Redfish" data-caption="Two anglers doubling up on heavy bull redfish in shallow water.">
+            <button class="catch-trigger" type="button" aria-label="Open photo: Two anglers holding a pair of bull redfish in the water">
+              <img src="./images/bull-red-pair-hold.jpg" alt="Two anglers holding a pair of bull redfish in the water" loading="lazy">
+              <figcaption class="catch-meta">
+                <span class="catch-tag">REDFISH</span>
+                <span class="catch-cap">Double Bull Reds</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="catch-card" data-category="trout" data-tag="Trophy Trout" data-caption="Speckled trout on fish grip at dusk caught on artificial lures.">
+            <button class="catch-trigger" type="button" aria-label="Open photo: Speckled trout on fish grip at dusk">
+              <img src="./images/trout-on-grip-dusk.jpg" alt="Speckled trout on fish grip at dusk on artificial lures" loading="lazy">
+              <figcaption class="catch-meta">
+                <span class="catch-tag">TROPHY TROUT</span>
+                <span class="catch-cap">Last-Light Trout</span>
+              </figcaption>
+            </button>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / In Motion & Verified Field Log (Deep Hull Black #091118) -->
+    <section class="section section-hull" id="motion">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index index-dark">02 / ON THE WATER</span>
+          <h2 class="section-title title-light">IN MOTION &amp; VERIFIED FIELD LOG</h2>
+          <p class="section-sub sub-dark">Raw footage from the flats alongside verified catches and the exact setups that produced them.</p>
+        </div>
+
+        <div class="motion-layout">
+          <!-- Two Muted Looping Videos Side-by-Side -->
+          <div class="video-pair">
+            <article class="video-frame">
+              <div class="video-top">
+                <span class="video-code"><span class="live-dot" aria-hidden="true"></span>CLIP 01 // ROCKPORT FLATS</span>
+                <span class="video-meta">MUTED LOOP</span>
+              </div>
+              <div class="video-box">
+                <video autoplay muted loop playsinline preload="auto" poster="./videos/clip-1-poster.jpg">
+                  <source src="./videos/clip-1.mp4" type="video/mp4">
+                </video>
+              </div>
+            </article>
+
+            <article class="video-frame">
+              <div class="video-top">
+                <span class="video-code"><span class="live-dot" aria-hidden="true"></span>CLIP 02 // SHALLOW ACTION</span>
+                <span class="video-meta">MUTED LOOP</span>
+              </div>
+              <div class="video-box">
+                <video autoplay muted loop playsinline preload="auto" poster="./videos/clip-2-poster.jpg">
+                  <source src="./videos/clip-2.mp4" type="video/mp4">
+                </video>
+              </div>
+            </article>
+          </div>
+
+          <!-- Verified Field Log -->
+          <aside class="field-log" aria-label="Verified field log">
+            <div class="field-log-head">
+              <span class="mono-label">VERIFIED FIELD LOG</span>
+              <span class="mono-label mono-teal">28°01'N · 97°03'W</span>
+            </div>
+
+            <ol class="log-list">
+              <li class="log-entry">
+                <div class="log-stamp">
+                  <span class="log-loc">ROCKPORT · SATURDAY AM</span>
+                  <span class="log-metric">UP TO 7.5 LBS</span>
+                </div>
+                <h3>10 Oversized Trout (4–5 lbs, up to 7.5 lbs)</h3>
+                <p>Saturday morning wade with the Mansfield boys — steady artificial bite stacking heavy trout across shallow flats.</p>
+              </li>
+
+              <li class="log-entry">
+                <div class="log-stamp">
+                  <span class="log-loc">ROCKPORT · 6-MONTH RUN</span>
+                  <span class="log-metric">TROUT #13 OVER 24"</span>
+                </div>
+                <h3>Trout #13 Over 24" in 6 Months</h3>
+                <p>Consistent trophy-class speckled trout dialed in on artificials across Rockport, Aransas, and Copano waters.</p>
+              </li>
+
+              <li class="log-entry">
+                <div class="log-stamp">
+                  <span class="log-loc">SUMMERTIME FLATS</span>
+                  <span class="log-metric">24" · 5 LB TROUT</span>
+                </div>
+                <h3>24" 5 lb Summertime Speckled Trout</h3>
+                <p>Rigged with Coastal Brew NUKE JUICE on a 1/8 oz Dead Eye jighead and a Waterloo HP Lite.</p>
+              </li>
+
+              <li class="log-entry">
+                <div class="log-stamp">
+                  <span class="log-loc">ROCKPORT MARSH</span>
+                  <span class="log-metric">BIG MARSH RED</span>
+                </div>
+                <h3>Big Rockport Marsh Redfish</h3>
+                <p>Worked shallow marsh water on a Coastal Brew Gillionaire Dart paired with a Waterloo Carbon Mag.</p>
+              </li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / The Captain & The Rig (Crisp Daylight White #FFFFFF) -->
+    <section class="section section-white" id="boat">
+      <div class="container">
+        <div class="captain-layout">
+          <div class="captain-copy">
+            <span class="section-index">03 / THE CAPTAIN &amp; THE RIG</span>
+            <h2 class="section-title">BUILT FOR SKINNY WATER.</h2>
+            <p class="captain-lead">Capt. Cade Williams grew up on these bays. A Rockport-Fulton alumnus and Boat Captain at the Port of Corpus Christi, Cade runs artificial-lure wade and shallow flats trips with zero shortcuts.</p>
+            <p class="captain-body">You fish out of a custom blacked-out Shoalwater (TX 9914 DP) rigged specifically for South Texas skinny water — raised center console for sight-running flats, bow trolling motor, Power-Pole for silent holds, and a Pro XS outboard to cover Aransas Bay, Copano Bay, and the Upper Laguna Madre.</p>
+
+            <dl class="rig-specs">
+              <div class="rig-spec">
+                <dt>CAPTAIN</dt>
+                <dd>Capt. Cade Williams · Rockport-Fulton Alumnus · Port of Corpus Christi Boat Captain</dd>
+              </div>
+              <div class="rig-spec">
+                <dt>VESSEL &amp; REG</dt>
+                <dd>Custom Blacked-Out Shoalwater · TX 9914 DP</dd>
+              </div>
+              <div class="rig-spec">
+                <dt>RIGGING</dt>
+                <dd>Raised Center Console · Bow Trolling Motor · Power-Pole · Pro XS Outboard</dd>
+              </div>
+              <div class="rig-spec">
+                <dt>HOME WATERS</dt>
+                <dd>Aransas Bay · Copano Bay · Upper Laguna Madre</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="captain-photos">
+            <figure class="editorial-photo editorial-primary">
+              <img src="./images/cade-wade-redfish.jpg" alt="Capt. Cade Williams wading in gray waders and Waterloo hat holding a multi-spot Rockport redfish" loading="lazy">
+              <figcaption>CAPT. CADE WILLIAMS · ROCKPORT, TX</figcaption>
+            </figure>
+            <figure class="editorial-photo editorial-secondary">
+              <img src="./images/shoalwater-skiff.jpg" alt="Custom blacked-out Shoalwater flats skiff TX 9914 DP" loading="lazy">
+              <figcaption>BLACKED-OUT SHOALWATER · TX 9914 DP</figcaption>
             </figure>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Catch Gallery: 3-Column Editorial Grid (12 Additional Unique Frames) -->
-    <section id="gallery" class="cc-sec cc-sec-surface cc-sec-border">
-      <div class="cc-wrap">
-        <div class="cc-sec-head">
+    <!-- 04 / Trips & Direct Booking (Light Coastal Ground #F4F2EC + Deep Hull Booking Card) -->
+    <section class="section section-salt" id="trips">
+      <div class="container">
+        <div class="section-head section-head-split">
           <div>
-            <p class="cc-kicker">Catch Gallery</p>
-            <h2 class="cc-h2">From the wade line &amp; deck.</h2>
+            <span class="section-index">04 / TRIPS &amp; AVAILABILITY</span>
+            <h2 class="section-title">HOW WE FISH</h2>
           </div>
-          <p class="cc-sec-note">Twelve more shots from Rockport and the Upper Laguna. Tap any photo for fullscreen view.</p>
-        </div>
-        <div class="cc-gal">
-          <figure class="cc-gal-item" data-lb>
-            <img src="./images/cade-stringer.jpg" alt="Capt. Cade wading with a stringer of redfish" loading="lazy">
-            <figcaption>Morning Wade Stringer &middot; Aransas Bay</figcaption>
-          </figure>
-          <figure class="cc-gal-item" data-lb>
-            <img src="./images/client-redfish-hold.jpg" alt="Client holding a healthy slot redfish on artificial lures" loading="lazy">
-            <figcaption>Slot Redfish &middot; Artificial Only</figcaption>
-          </figure>
-          <figure class="cc-gal-item" data-lb>
-            <img src="./images/sunset-redfish-client.jpg" alt="Client holding a redfish on the flats at sunset" loading="lazy">
-            <figcaption>Evening Flats Redfish</figcaption>
-          </figure>
-          <figure class="cc-gal-item" data-lb>
-            <img src="./images/speckled-trout-marsh-made.jpg" alt="Heavy speckled trout caught in Rockport marsh" loading="lazy">
-            <figcaption>Marsh-Made Speckled Trout</figcaption>
-          </figure>
-          <figure class="cc-gal-item" data-lb>
-            <img src="./images/trout-beside-rod.jpg" alt="Trophy speckled trout beside a Waterloo rod" loading="lazy">
-            <figcaption>Waterloo Rod &amp; Trophy Speck</figcaption>
-          </figure>
-          <figure class="cc-gal-item" data-lb>
-            <img src="./images/golden-trout-hanging.jpg" alt="Oversized speckled trout in late afternoon light" loading="lazy">
-            <figcaption>Upper Laguna Madre Trout</figcaption>
-          </figure>
-          <figure class="cc-gal-item" data-lb>
-            <img src="./images/hooded-angler-trout.jpg" alt="Angler in hoodie holding a big cold-front speckled trout" loading="lazy">
-            <figcaption>Cool-Front Wade &middot; Big Trout</figcaption>
-          </figure>
-          <figure class="cc-gal-item" data-lb>
-            <img src="./images/young-angler-trout.jpg" alt="Young angler holding a solid Rockport speckled trout" loading="lazy">
-            <figcaption>Next Generation &middot; Rockport Trout</figcaption>
-          </figure>
-          <figure class="cc-gal-item" data-lb>
-            <img src="./images/two-anglers-three-reds.jpg" alt="Two anglers holding three redfish on the flats" loading="lazy">
-            <figcaption>Three Reds on the Flats</figcaption>
-          </figure>
-          <figure class="cc-gal-item" data-lb>
-            <img src="./images/wading-the-flats.jpg" alt="Angler wading waist-deep across South Texas grass flats" loading="lazy">
-            <figcaption>Waist-Deep Wade &middot; South Texas</figcaption>
-          </figure>
-          <figure class="cc-gal-item" data-lb>
-            <img src="./images/trout-on-grip-dusk.jpg" alt="Speckled trout on fish grip at dusk on artificial lures" loading="lazy">
-            <figcaption>Dusk Bite &middot; Artificial Lures</figcaption>
-          </figure>
-          <figure class="cc-gal-item" data-lb>
-            <img src="./images/bull-red-pair-hold.jpg" alt="Two anglers holding a pair of bull redfish in the water" loading="lazy">
-            <figcaption>Double Hookup &middot; Redfish Flats</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Trips & Direct Booking -->
-    <section id="trips" class="cc-sec cc-sec-border">
-      <div class="cc-wrap">
-        <div class="cc-sec-head">
-          <div>
-            <p class="cc-kicker">Trips</p>
-            <h2 class="cc-h2">How we fish the coast.</h2>
-          </div>
-          <p class="cc-sec-note">Call or text <a href="tel:+13617463528">(361) 746-3528</a> for current open dates and rates.</p>
+          <p class="rates-note">Call or text <strong>(361) 746-3528</strong> for open dates and current rates — booked directly with Capt. Cade.</p>
         </div>
 
-        <!-- 3-Column Hairline Trip Grid -->
-        <div class="cc-trip-grid">
-          <article class="cc-trip-col">
-            <span class="cc-trip-num">01</span>
+        <div class="trips-grid">
+          <article class="trip-card">
+            <div class="trip-top">
+              <span class="trip-num">01 / WADE</span>
+              <span class="trip-focus">ARTIFICIALS ONLY</span>
+            </div>
             <h3>Wade Fishing</h3>
-            <p>Slip over the gunnel and work waist-deep grass beds, sand pockets, and drop-offs on foot. Built for anglers who want to slow down, read water, and hunt quality trout and reds with artificials.</p>
+            <p>Step out of the skiff and work waist-deep grass flats, sand pockets, and guts on foot for slot and oversized speckled trout and redfish.</p>
+            <div class="trip-foot">Call or text for open dates &amp; rates</div>
           </article>
-          <article class="cc-trip-col">
-            <span class="cc-trip-num">02</span>
-            <h3>Flats &amp; Marsh</h3>
-            <p>Run skinny in the blacked-out Shoalwater into Rockport back lakes, Copano shorelines, and Upper Laguna flats. Drift, pole, or Power-Pole down on tailing and cruising redfish.</p>
+
+          <article class="trip-card">
+            <div class="trip-top">
+              <span class="trip-num">02 / SKIFF</span>
+              <span class="trip-focus">SKINNY WATER</span>
+            </div>
+            <h3>Flats &amp; Marsh Skiff</h3>
+            <p>Run shallow across Aransas Bay, Copano Bay, and the Upper Laguna Madre aboard the blacked-out Shoalwater into back-bay lakes and shorelines.</p>
+            <div class="trip-foot">Call or text for open dates &amp; rates</div>
           </article>
-          <article class="cc-trip-col">
-            <span class="cc-trip-num">03</span>
+
+          <article class="trip-card">
+            <div class="trip-top">
+              <span class="trip-num">03 / TROPHY</span>
+              <span class="trip-focus">HEAVY TROUT &amp; REDS</span>
+            </div>
             <h3>Trophy Trout &amp; Reds</h3>
-            <p>Focused artificial-lure sessions targeting oversized speckled trout and heavy marsh reds when tides, wind, and bait line up. Proven on soft plastics, darts, and topwaters.</p>
+            <p>Dedicated hunts targeting heavy Rockport and Upper Laguna speckled trout and thick-shouldered marsh bull redfish on soft plastics and topwaters.</p>
+            <div class="trip-foot">Call or text for open dates &amp; rates</div>
           </article>
         </div>
 
-        <!-- 3-Step Booking Strip -->
-        <ol class="cc-steps" aria-label="How booking works">
-          <li>
-            <span>01</span>
-            <h3>Pick Your Window</h3>
-            <p>Choose wade fishing, flats &amp; marsh, or trophy trout and let Cade know your group size and target dates.</p>
-          </li>
-          <li>
-            <span>02</span>
-            <h3>Text or Call Direct</h3>
-            <p>Message Cade straight at (361) 746-3528 for open dates, tide windows, and current trip rates.</p>
-          </li>
-          <li>
-            <span>03</span>
-            <h3>Meet at the Ramp</h3>
-            <p>Get your launch time and ramp pin in Rockport or Upper Laguna Madre the evening before your trip.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
+        <!-- Direct Text Booking Card (Deep Hull Black #091118) -->
+        <div class="booking-panel" id="book">
+          <div class="booking-left">
+            <span class="section-index index-dark">05 / DIRECT BOOKING</span>
+            <h2 class="booking-title">BOOK DIRECT WITH CAPT. CADE.</h2>
+            <p class="booking-sub">No middleman booking portals. Build your trip details on the right and launch a ready-to-send text straight to Cade's phone for open dates and rates.</p>
 
-    <!-- Text Cade Directly Form -->
-    <section id="book" class="cc-sec cc-sec-surface cc-sec-border">
-      <div class="cc-wrap">
-        <div class="cc-book-grid">
-          <div class="cc-book-intro">
-            <p class="cc-kicker">Direct Booking</p>
-            <h2 class="cc-h2">Text Cade directly.</h2>
-            <p class="cc-body">No booking portals or middlemen. Fill in your trip details to draft a ready-to-send text straight to Capt. Cade Williams for open dates and rates.</p>
-            <div class="cc-direct-links">
-              <a href="tel:+13617463528" class="cc-direct-row">
-                <span class="cc-direct-k">Call Direct</span>
-                <span class="cc-direct-v">(361) 746-3528</span>
-              </a>
-              <a href="sms:+13617463528" class="cc-direct-row">
-                <span class="cc-direct-k">Text Direct</span>
-                <span class="cc-direct-v">(361) 746-3528</span>
-              </a>
-              <a href="https://www.facebook.com/cade.williams.589100" target="_blank" rel="noopener noreferrer" class="cc-direct-row">
-                <span class="cc-direct-k">Facebook</span>
-                <span class="cc-direct-v">Message Capt. Cade &rarr;</span>
-              </a>
+            <a class="booking-phone" href="tel:+13617463528">(361) 746-3528</a>
+
+            <div class="booking-direct-links">
+              <a class="btn btn-outline-light" href="tel:+13617463528">Call (361) 746-3528</a>
+              <a class="btn btn-ghost-dark" href="https://www.facebook.com/cade.williams.589100" target="_blank" rel="noopener noreferrer">Facebook Message</a>
             </div>
           </div>
 
-          <form class="cc-form" id="cc-sms-form" novalidate>
-            <div class="cc-field-row">
-              <div class="cc-field">
-                <label for="trip-focus">Trip Focus</label>
-                <select id="trip-focus" name="tripFocus">
-                  <option value="Wade Fishing (Artificials)">Wade Fishing (Artificials)</option>
-                  <option value="Flats &amp; Marsh Skiff Trip">Flats &amp; Marsh Skiff Trip</option>
-                  <option value="Trophy Trout &amp; Redfish">Trophy Trout &amp; Redfish</option>
-                  <option value="Flexible — Captain's Call">Flexible &mdash; Captain's Call</option>
-                </select>
+          <div class="booking-right">
+            <form class="sms-form" id="sms-form" novalidate>
+              <div class="form-row">
+                <label class="field">
+                  <span class="field-label">TRIP FOCUS</span>
+                  <select id="trip-focus" name="trip-focus">
+                    <option value="Wade Fishing (Artificials)">Wade Fishing (Artificials)</option>
+                    <option value="Flats & Marsh Skiff">Flats &amp; Marsh Skiff</option>
+                    <option value="Trophy Trout & Reds">Trophy Trout &amp; Reds</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span class="field-label">ANGLERS</span>
+                  <select id="group-size" name="group-size">
+                    <option value="1 angler">1 angler</option>
+                    <option value="2 anglers" selected>2 anglers</option>
+                    <option value="3 anglers">3 anglers</option>
+                    <option value="4 anglers">4 anglers</option>
+                  </select>
+                </label>
               </div>
-              <div class="cc-field">
-                <label for="group-size">Group Size</label>
-                <select id="group-size" name="groupSize">
-                  <option value="1 angler">1 Angler</option>
-                  <option value="2 anglers" selected>2 Anglers</option>
-                  <option value="3 anglers">3 Anglers</option>
-                  <option value="4 anglers">4 Anglers</option>
-                </select>
+
+              <label class="field">
+                <span class="field-label">TARGET DATE / WINDOW</span>
+                <input type="text" id="target-date" name="target-date" placeholder="e.g. Next Saturday or mid-March">
+              </label>
+
+              <label class="field">
+                <span class="field-label">NOTES (OPTIONAL)</span>
+                <input type="text" id="trip-notes" name="trip-notes" placeholder="e.g. Wade gear needed, preferred water, experience level">
+              </label>
+
+              <div class="sms-preview">
+                <span class="sms-preview-label">LIVE TEXT PREVIEW</span>
+                <p id="sms-preview-text"></p>
               </div>
-            </div>
 
-            <div class="cc-field">
-              <label for="target-date">Target Date or Timeframe</label>
-              <input id="target-date" name="targetDate" type="text" placeholder="e.g. Next Saturday morning, mid-January, flexible weekend">
-            </div>
-
-            <div class="cc-field">
-              <label for="trip-notes">Notes (Optional)</label>
-              <input id="trip-notes" name="tripNotes" type="text" placeholder="e.g. Rockport or Upper Laguna, bringing our own waders">
-            </div>
-
-            <div class="cc-sms-preview">
-              <span class="cc-sms-label">Live Text Preview &rarr; (361) 746-3528</span>
-              <p id="cc-sms-text"></p>
-            </div>
-
-            <div class="cc-form-actions">
-              <a id="cc-sms-launch" href="sms:+13617463528" class="cc-btn cc-btn-primary">Open Text Message</a>
-              <button type="button" id="cc-copy-sms" class="cc-btn cc-btn-outline">Copy Text</button>
-            </div>
-          </form>
+              <div class="sms-actions">
+                <a class="btn btn-primary" id="sms-launch" href="sms:+13617463528">Open Text Message</a>
+                <button class="btn btn-outline-light" id="sms-copy" type="button">Copy Text</button>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
     </section>
+
   </main>
 
-  <!-- Minimal Editorial Footer -->
-  <footer class="cc-footer">
-    <div class="cc-wrap cc-footer-inner">
-      <div class="cc-footer-brand">
-        <span class="cc-footer-title">Capt. Cade Guide Service</span>
-        <span class="cc-footer-sub">Rockport, TX &middot; Aransas Bay &middot; Copano Bay &middot; Upper Laguna Madre</span>
+  <!-- Tight Coastal Footer (Deep Hull Black #091118) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark">CAPT. CADE GUIDE SERVICE</span>
+        <span class="footer-coords">Rockport, TX · Aransas Bay · Copano Bay · Upper Laguna Madre · TX 9914 DP</span>
       </div>
-      <div class="cc-footer-links">
+      <div class="footer-links">
         <a href="tel:+13617463528">(361) 746-3528</a>
+        <a href="sms:+13617463528">Text Capt. Cade</a>
         <a href="https://www.facebook.com/cade.williams.589100" target="_blank" rel="noopener noreferrer">Facebook</a>
-        <a href="#top">Back to Top</a>
       </div>
     </div>
   </footer>
 
-  <!-- Fullscreen Lightbox (#cc-lb) -->
-  <div id="cc-lb" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
-    <button type="button" class="cc-lb-x" aria-label="Close photo viewer">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
-    </button>
-    <button type="button" class="cc-lb-prev" aria-label="Previous photo">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-    </button>
-    <button type="button" class="cc-lb-next" aria-label="Next photo">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-    </button>
-    <div class="cc-lb-stage">
-      <div class="cc-lb-fig">
-        <img id="cc-lb-img" src="./images/bull-red-hold.jpg" alt="Photo preview">
-      </div>
-    </div>
-    <div class="cc-lb-cap">
-      <span id="cc-lb-caption"></span>
-      <span id="cc-lb-count" class="cc-lb-count"></span>
-    </div>
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Full-screen catch photo viewer">
+    <button class="lb-close" id="lb-close" type="button" aria-label="Close photo viewer">&times;</button>
+    <button class="lb-arrow lb-prev" id="lb-prev" type="button" aria-label="Previous photo">&#8592;</button>
+    <button class="lb-arrow lb-next" id="lb-next" type="button" aria-label="Next photo">&#8594;</button>
+    <figure class="lb-stage">
+      <img id="lb-img" src="./images/bull-red-hold.jpg" alt="Photo preview">
+      <figcaption class="lb-caption">
+        <div class="lb-caption-left">
+          <span class="lb-tag" id="lb-tag">REDFISH</span>
+          <span class="lb-text" id="lb-text"></span>
+        </div>
+        <span class="lb-counter" id="lb-counter">01 / 22</span>
+      </figcaption>
+    </figure>
   </div>
 
-  <script src="./app.js" defer></script>
+  <script src="./app.js"></script>
 </body>
 </html>
