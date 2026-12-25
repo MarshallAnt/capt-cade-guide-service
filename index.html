@@ -31,6 +31,7 @@
         <a href="#gallery">Gallery</a>
         <a href="#motion">In Motion</a>
         <a href="#boat">The Boat</a>
+        <a href="#waters">Waters</a>
         <a href="#trips">Trips</a>
         <a href="#book">Book</a>
       </nav>
@@ -51,6 +52,7 @@
       <a href="#gallery">Gallery</a>
       <a href="#motion">In Motion</a>
       <a href="#boat">The Boat</a>
+      <a href="#waters">Waters</a>
       <a href="#trips">Trips</a>
       <a href="#book">Book Direct</a>
       <div class="mobile-menu-cta">
@@ -141,6 +143,44 @@
             <div class="sponsor-item"><img src="./logos/dead-eye.svg" alt=""></div>
             <div class="sponsor-item"><img src="./logos/merman.svg" alt=""></div>
             <div class="sponsor-item"><img src="./logos/essential-customz.svg" alt=""></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Live Coastal Conditions — Rockport, TX (NOAA Station 8774770) -->
+    <section class="conditions-band" id="conditions" aria-label="Live Rockport Texas coastal conditions">
+      <div class="container conditions-inner">
+        <div class="conditions-meta">
+          <div class="conditions-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>LIVE COASTAL CONDITIONS</span>
+          </div>
+          <div class="conditions-station">ROCKPORT, TX · NOAA 8774770</div>
+          <div class="conditions-updated" id="noaa-updated">Connecting to NOAA CO-OPS…</div>
+        </div>
+
+        <div class="conditions-grid">
+          <div class="cond-cell">
+            <span class="cond-label">WIND</span>
+            <span class="cond-val" id="noaa-wind-val">—</span>
+            <span class="cond-sub" id="noaa-wind-sub">Rockport Harbor</span>
+          </div>
+          <div class="cond-cell">
+            <span class="cond-label">WATER TEMP</span>
+            <span class="cond-val" id="noaa-temp-val">—</span>
+            <span class="cond-sub" id="noaa-temp-sub">Aransas Bay</span>
+          </div>
+          <div class="cond-cell">
+            <span class="cond-label">TODAY'S HIGH TIDE</span>
+            <span class="cond-val" id="noaa-high-val">—</span>
+            <span class="cond-sub" id="noaa-high-sub">MLLW Prediction</span>
+          </div>
+          <div class="cond-cell">
+            <span class="cond-label">TODAY'S LOW TIDE</span>
+            <span class="cond-val" id="noaa-low-val">—</span>
+            <span class="cond-sub" id="noaa-low-sub">MLLW Prediction</span>
           </div>
         </div>
       </div>
@@ -515,15 +555,258 @@
             </figure>
           </div>
         </div>
+        <!-- What's Tied On — Gear & Partner Code Strip -->
+        <div class="gear-strip" aria-label="What's tied on gear and partner codes">
+          <div class="gear-strip-head">
+            <span class="gear-strip-kicker">WHAT'S TIED ON</span>
+            <span class="gear-strip-sub">VERIFIED SOUTH TEXAS ARTIFICIAL SETUPS &amp; PARTNER CODE</span>
+          </div>
+          <div class="gear-grid">
+            <div class="gear-cell">
+              <span class="gear-role">RODS</span>
+              <strong class="gear-brand">Waterloo Rods</strong>
+              <span class="gear-detail">Carbon Mag &amp; HP Lite</span>
+            </div>
+            <div class="gear-cell">
+              <span class="gear-role">SOFT PLASTICS</span>
+              <strong class="gear-brand">Coastal Brew Bait Co.</strong>
+              <span class="gear-detail">Gillionaire Dart &amp; NUKE JUICE</span>
+            </div>
+            <div class="gear-cell">
+              <span class="gear-role">TERMINAL TACKLE</span>
+              <strong class="gear-brand">Dead Eye Fishing Co.</strong>
+              <span class="gear-detail">1/8 oz Jigheads</span>
+            </div>
+            <div class="gear-cell gear-cell-promo">
+              <span class="gear-role">PARTNER CODE</span>
+              <strong class="gear-brand">Marsh Made Mafia</strong>
+              <span class="gear-code-pill">CODE: CAPTCADE15</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
+
+    <!-- 04 / Interactive South Texas Waters & Launch Map (Deep Hull Black #091118) -->
+    <section class="section section-hull" id="waters">
+      <div class="container">
+        <div class="section-head section-head-split">
+          <div>
+            <span class="section-index index-dark">04 / SOUTH TEXAS WATERS</span>
+            <h2 class="section-title title-light">ROCKPORT TO BAFFIN BAY</h2>
+          </div>
+          <p class="section-sub sub-light">Home base in Rockport with range across the Texas Coastal Bend. Select a bay on the chart to inspect target species, water style, and local approach.</p>
+        </div>
+
+        <div class="waters-layout">
+          <!-- Custom Nautical Vector Chart -->
+          <div class="chart-stage">
+            <div class="chart-topbar">
+              <span class="chart-code">CHART · TX COASTAL BEND</span>
+              <span class="chart-coords">28°15'N – 27°10'N · 97°35'W – 96°50'W</span>
+            </div>
+
+            <svg class="coastal-chart" viewBox="0 0 560 600" role="img" aria-label="Interactive nautical chart of South Texas coastal waters from Copano Bay and Rockport down through Upper Laguna Madre to Baffin Bay">
+              <defs>
+                <radialGradient id="gulfGlow" cx="72%" cy="48%" r="65%">
+                  <stop offset="0%" stop-color="#142938" />
+                  <stop offset="100%" stop-color="#091118" />
+                </radialGradient>
+                <pattern id="chartGrid" width="70" height="75" patternUnits="userSpaceOnUse">
+                  <path d="M 70 0 L 0 0 0 75" fill="none" stroke="rgba(155,174,185,0.08)" stroke-width="1" />
+                </pattern>
+              </defs>
+
+              <!-- Open Water Background & Lat/Lon Grid -->
+              <rect x="0" y="0" width="560" height="600" fill="url(#gulfGlow)" />
+              <rect x="0" y="0" width="560" height="600" fill="url(#chartGrid)" />
+
+              <!-- Subtle Depth Contours in Gulf -->
+              <path d="M 465 0 C 445 110, 415 215, 382 320 C 350 420, 326 510, 315 600" fill="none" stroke="rgba(43,153,144,0.14)" stroke-width="1" stroke-dasharray="4 6" />
+              <path d="M 520 0 C 498 125, 468 235, 434 345 C 400 450, 380 530, 370 600" fill="none" stroke="rgba(43,153,144,0.08)" stroke-width="1" stroke-dasharray="3 7" />
+
+              <!-- Mainland Texas Coastline (West side, carving Copano, Aransas, Corpus Christi, Laguna & Baffin) -->
+              <path class="chart-land" d="
+                M 0 0
+                L 345 0
+                L 335 34
+                L 304 42
+                L 276 62
+                L 292 78
+                L 262 104
+                L 228 110
+                L 204 134
+                L 224 152
+                L 254 148
+                L 286 134
+                L 306 150
+                L 292 178
+                L 262 204
+                L 234 226
+                L 220 256
+                L 242 268
+                L 204 282
+                L 166 292
+                L 144 316
+                L 162 346
+                L 198 358
+                L 222 378
+                L 216 414
+                L 204 452
+                L 192 480
+                L 148 486
+                L 116 502
+                L 132 522
+                L 168 518
+                L 184 542
+                L 176 574
+                L 168 600
+                L 0 600
+                Z
+              " />
+
+              <!-- St. Joseph Island (Barrier island framing Aransas Bay) -->
+              <path class="chart-island" d="M 416 14 C 398 62, 376 116, 344 176 L 328 168 C 358 112, 378 60, 396 10 Z" />
+
+              <!-- Mustang Island (Port Aransas to Packery Channel) -->
+              <path class="chart-island" d="M 332 198 C 312 246, 294 294, 276 346 L 260 340 C 278 288, 296 242, 316 192 Z" />
+
+              <!-- North Padre Island (Framing Upper Laguna Madre & Baffin) -->
+              <path class="chart-island" d="M 270 362 C 254 426, 240 498, 232 598 L 216 596 C 224 496, 238 424, 254 356 Z" />
+
+              <!-- Subtle Bay Highlight Zones -->
+              <ellipse cx="260" cy="118" rx="34" ry="20" class="bay-zone" data-zone="copano" />
+              <ellipse cx="328" cy="134" rx="34" ry="38" class="bay-zone is-active" data-zone="aransas" />
+              <ellipse cx="222" cy="412" rx="22" ry="44" class="bay-zone" data-zone="laguna" />
+              <ellipse cx="164" cy="508" rx="44" ry="22" class="bay-zone" data-zone="baffin" />
+
+              <!-- Coastal Reference Labels -->
+              <text x="16" y="24" class="chart-lat">28°15'N</text>
+              <text x="16" y="174" class="chart-lat">28°00'N</text>
+              <text x="16" y="324" class="chart-lat">27°45'N</text>
+              <text x="16" y="474" class="chart-lat">27°30'N</text>
+              <text x="16" y="586" class="chart-lat">27°15'N</text>
+
+              <text x="82" y="248" class="chart-place">CORPUS CHRISTI</text>
+              <text x="412" y="86" class="chart-water-label">ST. JOSEPH IS.</text>
+              <text x="328" y="284" class="chart-water-label">MUSTANG IS.</text>
+              <text x="278" y="478" class="chart-water-label">PADRE IS.</text>
+              <text x="418" y="378" class="chart-gulf">GULF OF MEXICO</text>
+
+              <!-- Compass Rose -->
+              <g class="chart-compass" transform="translate(490, 520)">
+                <circle cx="0" cy="0" r="26" fill="none" stroke="rgba(155,174,185,0.22)" stroke-width="1" />
+                <path d="M 0 -22 L 5 -5 L 0 -9 L -5 -5 Z" fill="#2B9990" />
+                <path d="M 0 22 L 4 5 L 0 9 L -4 5 Z" fill="rgba(155,174,185,0.35)" />
+                <line x1="-18" y1="0" x2="18" y2="0" stroke="rgba(155,174,185,0.25)" stroke-width="1" />
+                <text x="0" y="-31" text-anchor="middle" class="compass-n">N</text>
+              </g>
+
+              <!-- Scale Bar -->
+              <g transform="translate(362, 558)">
+                <line x1="0" y1="0" x2="68" y2="0" stroke="rgba(155,174,185,0.45)" stroke-width="1.5" />
+                <line x1="0" y1="-4" x2="0" y2="4" stroke="rgba(155,174,185,0.45)" stroke-width="1.5" />
+                <line x1="68" y1="-4" x2="68" y2="4" stroke="rgba(155,174,185,0.45)" stroke-width="1.5" />
+                <text x="34" y="15" text-anchor="middle" class="chart-scale">~10 NM</text>
+              </g>
+
+              <!-- Interactive Bay Pins -->
+              <g class="chart-pin" data-bay="copano" role="button" tabindex="0" aria-label="Select Copano Bay" transform="translate(260, 118)">
+                <circle class="pin-pulse" cx="0" cy="0" r="14" />
+                <circle class="pin-ring" cx="0" cy="0" r="8" />
+                <circle class="pin-core" cx="0" cy="0" r="4" />
+                <text x="-14" y="-12" text-anchor="end" class="pin-label">COPANO BAY</text>
+              </g>
+
+              <g class="chart-pin is-active" data-bay="aransas" role="button" tabindex="0" aria-label="Select Rockport and Aransas Bay" transform="translate(324, 146)">
+                <circle class="pin-pulse" cx="0" cy="0" r="16" />
+                <circle class="pin-ring" cx="0" cy="0" r="9" />
+                <circle class="pin-core" cx="0" cy="0" r="4.5" />
+                <text x="14" y="4" text-anchor="start" class="pin-label">ROCKPORT / ARANSAS</text>
+              </g>
+
+              <g class="chart-pin" data-bay="laguna" role="button" tabindex="0" aria-label="Select Upper Laguna Madre" transform="translate(226, 412)">
+                <circle class="pin-pulse" cx="0" cy="0" r="14" />
+                <circle class="pin-ring" cx="0" cy="0" r="8" />
+                <circle class="pin-core" cx="0" cy="0" r="4" />
+                <text x="14" y="4" text-anchor="start" class="pin-label">UPPER LAGUNA</text>
+              </g>
+
+              <g class="chart-pin" data-bay="baffin" role="button" tabindex="0" aria-label="Select Baffin Bay" transform="translate(172, 506)">
+                <circle class="pin-pulse" cx="0" cy="0" r="14" />
+                <circle class="pin-ring" cx="0" cy="0" r="8" />
+                <circle class="pin-core" cx="0" cy="0" r="4" />
+                <text x="14" y="22" text-anchor="start" class="pin-label">BAFFIN BAY</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Bay Selector & Detail Panel -->
+          <div class="waters-panel">
+            <div class="bay-tabs" role="tablist" aria-label="South Texas fishing bays">
+              <button class="bay-tab is-active" type="button" role="tab" aria-selected="true" data-bay="aransas">Rockport / Aransas</button>
+              <button class="bay-tab" type="button" role="tab" aria-selected="false" data-bay="copano">Copano Bay</button>
+              <button class="bay-tab" type="button" role="tab" aria-selected="false" data-bay="laguna">Upper Laguna</button>
+              <button class="bay-tab" type="button" role="tab" aria-selected="false" data-bay="baffin">Baffin Bay</button>
+            </div>
+
+            <div class="bay-detail" id="bay-detail">
+              <div class="bay-detail-top">
+                <span class="bay-badge" id="bay-badge">HOME BASE</span>
+                <span class="bay-coords" id="bay-coords">28°01'N · 97°03'W</span>
+              </div>
+              <h3 class="bay-name" id="bay-name">Rockport &amp; Aransas Bay</h3>
+              <p class="bay-desc" id="bay-desc">Capt. Cade's home waters. Shallow grass flats, spoil islands, and tucked-away back lakes that hold slot and oversized redfish alongside heavy speckled trout all year.</p>
+
+              <dl class="bay-specs">
+                <div class="bay-spec">
+                  <dt>TARGET SPECIES</dt>
+                  <dd id="bay-species">Slot &amp; Bull Redfish · Trophy Speckled Trout</dd>
+                </div>
+                <div class="bay-spec">
+                  <dt>WATER STYLE</dt>
+                  <dd id="bay-style">Shallow grass flats, spoil islands &amp; back lakes</dd>
+                </div>
+                <div class="bay-spec">
+                  <dt>APPROACH</dt>
+                  <dd id="bay-approach">Artificial wade fishing &amp; skinny-water skiff runs</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="drive-times">
+              <span class="drive-label">APPROX. DRIVE TIMES TO ROCKPORT LAUNCH</span>
+              <div class="drive-grid">
+                <div class="drive-cell">
+                  <span class="drive-city">CORPUS CHRISTI</span>
+                  <strong class="drive-val">~35 min</strong>
+                </div>
+                <div class="drive-cell">
+                  <span class="drive-city">SAN ANTONIO</span>
+                  <strong class="drive-val">~2h 15m</strong>
+                </div>
+                <div class="drive-cell">
+                  <span class="drive-city">AUSTIN</span>
+                  <strong class="drive-val">~2h 45m</strong>
+                </div>
+                <div class="drive-cell">
+                  <span class="drive-city">HOUSTON</span>
+                  <strong class="drive-val">~3h</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
 
     <!-- 04 / Trips & Direct Booking (Light Coastal Ground #F4F2EC + Deep Hull Booking Card) -->
     <section class="section section-salt" id="trips">
       <div class="container">
         <div class="section-head section-head-split">
           <div>
-            <span class="section-index">04 / TRIPS &amp; AVAILABILITY</span>
+            <span class="section-index">05 / TRIPS &amp; AVAILABILITY</span>
             <h2 class="section-title">HOW WE FISH</h2>
           </div>
           <p class="rates-note">Call or text <strong>(361) 746-3528</strong> for open dates and current rates — booked directly with Capt. Cade.</p>
@@ -561,10 +844,70 @@
           </article>
         </div>
 
+
+        <!-- Trip Prep Checklist: On Deck vs. What to Bring -->
+        <div class="prep-grid" id="prep" aria-label="Trip preparation checklist">
+          <article class="prep-card prep-card-deck">
+            <div class="prep-head">
+              <span class="prep-kicker">ON DECK WITH CAPT. CADE</span>
+              <span class="prep-tag">INCLUDED / GUIDED</span>
+            </div>
+            <h3 class="prep-title">What's Ready at the Ramp</h3>
+            <ul class="prep-list">
+              <li>
+                <span class="prep-bullet" aria-hidden="true"></span>
+                <div><strong>Custom Blacked-Out Shoalwater (TX 9914 DP)</strong> — raised console, bow trolling motor, Power-Pole &amp; Pro XS rigged for skinny South Texas flats.</div>
+              </li>
+              <li>
+                <span class="prep-bullet" aria-hidden="true"></span>
+                <div><strong>Artificial-Lure Coaching &amp; Local Water Knowledge</strong> — shallow-water wade and skiff strategy; ask when booking if you need rods or tackle provided.</div>
+              </li>
+              <li>
+                <span class="prep-bullet" aria-hidden="true"></span>
+                <div><strong>Dialed South Texas Setups</strong> — proven patterns with Waterloo Rods, Coastal Brew Baits, and Dead Eye jigheads tailored to the day's conditions.</div>
+              </li>
+              <li>
+                <span class="prep-bullet" aria-hidden="true"></span>
+                <div><strong>Fish Care &amp; Fillet Guidance</strong> — proper handling on the water and clean fillet care back at the dock for legal keepers.</div>
+              </li>
+            </ul>
+          </article>
+
+          <article class="prep-card prep-card-bring">
+            <div class="prep-head">
+              <span class="prep-kicker">WHAT TO BRING</span>
+              <span class="prep-tag">ANGLER CHECKLIST</span>
+            </div>
+            <h3 class="prep-title">Pack for the Flats</h3>
+            <ul class="prep-list">
+              <li>
+                <span class="prep-bullet" aria-hidden="true"></span>
+                <div><strong>Valid Texas Saltwater Fishing License</strong> — required with saltwater endorsement (<a class="prep-link" href="https://tpwd.texas.gov/regulations/outdoor-annual/licenses/" target="_blank" rel="noopener noreferrer">TPWD License Info &#8599;</a>).</div>
+              </li>
+              <li>
+                <span class="prep-bullet" aria-hidden="true"></span>
+                <div><strong>Wade Boots or Waders</strong> — lace-up wade boots for warm months, breathable waders in cooler seasons, plus your preferred stringer/belt.</div>
+              </li>
+              <li>
+                <span class="prep-bullet" aria-hidden="true"></span>
+                <div><strong>Polarized Sunglasses</strong> — amber or copper lenses cut glare and help read grass lines, potholes, and cruising redfish.</div>
+              </li>
+              <li>
+                <span class="prep-bullet" aria-hidden="true"></span>
+                <div><strong>Sun Gear, Food &amp; Drinks</strong> — long-sleeve sun shirt, hat, sunscreen, and whatever snacks or hydration you want on the water.</div>
+              </li>
+              <li>
+                <span class="prep-bullet" aria-hidden="true"></span>
+                <div><strong>Vehicle Cooler for Fillets</strong> — leave an iced cooler in your truck or car to transport fillets home after the trip.</div>
+              </li>
+            </ul>
+          </article>
+        </div>
+
         <!-- Direct Text Booking Card (Deep Hull Black #091118) -->
         <div class="booking-panel" id="book">
           <div class="booking-left">
-            <span class="section-index index-dark">05 / DIRECT BOOKING</span>
+            <span class="section-index index-dark">06 / DIRECT BOOKING</span>
             <h2 class="booking-title">BOOK DIRECT WITH CAPT. CADE.</h2>
             <p class="booking-sub">No middleman booking portals. Build your trip details on the right and launch a ready-to-send text straight to Cade's phone for open dates and rates.</p>
 

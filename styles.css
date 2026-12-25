@@ -1380,6 +1380,684 @@ button, input, select {
 .lb-prev { left: 20px; }
 .lb-next { right: 20px; }
 
+
+/* ==========================================================================
+   Live Coastal Conditions Strip (NOAA Station 8774770 — Deep Hull #091118)
+   ========================================================================== */
+
+.conditions-band {
+  background: var(--hull);
+  color: var(--white-ink);
+  border-top: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-dark);
+  padding: 20px 0;
+}
+
+.conditions-inner {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.conditions-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 20px;
+  border-right: 1px solid var(--line-dark);
+}
+
+.conditions-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--teal-bright);
+  text-transform: uppercase;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal-bright);
+  box-shadow: 0 0 0 0 rgba(43, 153, 144, 0.7);
+  animation: livePulse 2s infinite;
+  flex-shrink: 0;
+}
+
+@keyframes livePulse {
+  0% { box-shadow: 0 0 0 0 rgba(43, 153, 144, 0.65); }
+  70% { box-shadow: 0 0 0 7px rgba(43, 153, 144, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(43, 153, 144, 0); }
+}
+
+.conditions-station {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--white-ink);
+  line-height: 1.15;
+}
+
+.conditions-updated {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--mist);
+}
+
+.conditions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+
+.cond-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 4px 18px;
+  border-right: 1px solid var(--line-dark);
+}
+
+.cond-cell:first-child {
+  padding-left: 0;
+}
+
+.cond-cell:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.cond-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--mist);
+  text-transform: uppercase;
+}
+
+.cond-val {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--white-ink);
+  line-height: 1.3;
+}
+
+.cond-sub {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--mist);
+}
+
+/* ==========================================================================
+   What's Tied On — Gear & Partner Code Strip (Inside #boat)
+   ========================================================================== */
+
+.gear-strip {
+  margin-top: 56px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line-light);
+}
+
+.gear-strip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.gear-strip-kicker {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+.gear-strip-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--slate);
+  text-transform: uppercase;
+}
+
+.gear-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--line-light);
+  background: var(--salt);
+  border-radius: var(--radius);
+}
+
+.gear-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 22px;
+  border-right: 1px solid var(--line-light);
+}
+
+.gear-cell:last-child {
+  border-right: none;
+}
+
+.gear-cell-promo {
+  background: var(--hull);
+  color: var(--white-ink);
+}
+
+.gear-role {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--teal);
+  text-transform: uppercase;
+}
+
+.gear-cell-promo .gear-role {
+  color: var(--mist);
+}
+
+.gear-brand {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+
+.gear-detail {
+  font-size: 13.5px;
+  color: var(--slate);
+}
+
+.gear-code-pill {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 4px 10px;
+  background: var(--copper);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  border-radius: var(--radius);
+}
+
+/* ==========================================================================
+   04 / Interactive South Texas Waters & Launch Map (Deep Hull #091118)
+   ========================================================================== */
+
+.section-hull .section-sub {
+  color: var(--mist);
+}
+
+.waters-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: stretch;
+}
+
+.chart-stage {
+  background: var(--hull-2);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line-dark);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.chart-code {
+  color: var(--teal-bright);
+  font-weight: 500;
+}
+
+.chart-coords {
+  color: var(--mist);
+}
+
+.coastal-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chart-land {
+  fill: #13222E;
+  stroke: #2A4254;
+  stroke-width: 1.4;
+}
+
+.chart-island {
+  fill: #182B3A;
+  stroke: #335066;
+  stroke-width: 1.2;
+}
+
+.bay-zone {
+  fill: rgba(43, 153, 144, 0.08);
+  stroke: rgba(43, 153, 144, 0.2);
+  stroke-width: 1;
+  transition: fill 200ms ease, stroke 200ms ease;
+}
+
+.bay-zone.is-active {
+  fill: rgba(43, 153, 144, 0.24);
+  stroke: rgba(43, 153, 144, 0.65);
+}
+
+.chart-lat {
+  fill: rgba(155, 174, 185, 0.48);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.chart-place {
+  fill: rgba(246, 248, 249, 0.42);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.chart-water-label {
+  fill: rgba(155, 174, 185, 0.45);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+}
+
+.chart-gulf {
+  fill: rgba(155, 174, 185, 0.28);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.compass-n {
+  fill: var(--teal-bright);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.chart-scale {
+  fill: rgba(155, 174, 185, 0.65);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.chart-pin {
+  cursor: pointer;
+  outline: none;
+}
+
+.chart-pin .pin-pulse {
+  fill: rgba(43, 153, 144, 0.16);
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.chart-pin .pin-ring {
+  fill: rgba(9, 17, 24, 0.85);
+  stroke: var(--mist);
+  stroke-width: 1.6;
+  transition: stroke 160ms ease, transform 160ms ease;
+}
+
+.chart-pin .pin-core {
+  fill: var(--mist);
+  transition: fill 160ms ease;
+}
+
+.chart-pin .pin-label {
+  fill: var(--mist);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  transition: fill 160ms ease;
+}
+
+.chart-pin:hover .pin-ring,
+.chart-pin:focus-visible .pin-ring {
+  stroke: var(--teal-bright);
+}
+
+.chart-pin:hover .pin-label,
+.chart-pin:focus-visible .pin-label {
+  fill: var(--white-ink);
+}
+
+.chart-pin.is-active .pin-pulse {
+  fill: rgba(196, 98, 45, 0.28);
+  opacity: 1;
+}
+
+.chart-pin.is-active .pin-ring {
+  stroke: var(--copper);
+  stroke-width: 2;
+}
+
+.chart-pin.is-active .pin-core {
+  fill: var(--copper);
+}
+
+.chart-pin.is-active .pin-label {
+  fill: var(--white-ink);
+}
+
+.waters-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bay-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.bay-tab {
+  padding: 12px 14px;
+  background: var(--hull-2);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius);
+  color: var(--mist);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.bay-tab:hover {
+  color: var(--white-ink);
+  border-color: rgba(246, 248, 249, 0.3);
+}
+
+.bay-tab.is-active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--white);
+}
+
+.bay-detail {
+  background: var(--hull-2);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius);
+  padding: 28px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.bay-detail-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.bay-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  background: rgba(196, 98, 45, 0.16);
+  border: 1px solid rgba(196, 98, 45, 0.45);
+  color: #E88A55;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+}
+
+.bay-coords {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--teal-bright);
+}
+
+.bay-name {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--white-ink);
+}
+
+.bay-desc {
+  margin: 0 0 24px;
+  color: var(--mist);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.bay-specs {
+  margin: auto 0 0;
+  border-top: 1px solid var(--line-dark);
+  padding-top: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.bay-spec dt {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--teal-bright);
+  margin-bottom: 3px;
+}
+
+.bay-spec dd {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--white-ink);
+}
+
+.drive-times {
+  background: var(--hull-2);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+}
+
+.drive-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--mist);
+  margin-bottom: 12px;
+}
+
+.drive-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.drive-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 10px;
+  border-right: 1px solid var(--line-dark);
+}
+
+.drive-cell:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.drive-city {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--mist);
+}
+
+.drive-val {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--white-ink);
+  line-height: 1.15;
+}
+
+/* ==========================================================================
+   Trip Prep Checklist (On Deck vs. What to Bring — Inside #trips)
+   ========================================================================== */
+
+.prep-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+  margin-bottom: 44px;
+}
+
+.prep-card {
+  background: var(--white);
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.prep-card-deck {
+  border-top: 3px solid var(--teal);
+}
+
+.prep-card-bring {
+  border-top: 3px solid var(--copper);
+}
+
+.prep-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.prep-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--teal);
+  text-transform: uppercase;
+}
+
+.prep-card-bring .prep-kicker {
+  color: var(--copper);
+}
+
+.prep-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--slate);
+  text-transform: uppercase;
+}
+
+.prep-title {
+  margin: 0 0 20px;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.prep-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.prep-list li {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--slate);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-light);
+}
+
+.prep-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.prep-list strong {
+  color: var(--ink);
+}
+
+.prep-bullet {
+  width: 6px;
+  height: 6px;
+  margin-top: 8px;
+  background: var(--teal);
+  border-radius: 1px;
+}
+
+.prep-card-bring .prep-bullet {
+  background: var(--copper);
+}
+
+.prep-link {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prep-link:hover {
+  color: var(--copper);
+}
+
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
@@ -1594,5 +2272,90 @@ button, input, select {
   }
   html {
     scroll-behavior: auto;
+  }
+}
+
+
+@media (max-width: 1120px) {
+  .conditions-inner {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .conditions-meta {
+    padding-right: 0;
+    padding-bottom: 14px;
+    border-right: none;
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .gear-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gear-cell:nth-child(2) {
+    border-right: none;
+  }
+  .gear-cell:nth-child(1),
+  .gear-cell:nth-child(2) {
+    border-bottom: 1px solid var(--line-light);
+  }
+  .waters-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .conditions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cond-cell {
+    padding: 12px 14px 12px 0;
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .cond-cell:nth-child(even) {
+    border-right: none;
+    padding-left: 14px;
+    padding-right: 0;
+  }
+  .cond-cell:nth-last-child(-n+2) {
+    border-bottom: none;
+  }
+  .prep-grid {
+    grid-template-columns: 1fr;
+  }
+  .drive-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .drive-cell:nth-child(even) {
+    border-right: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .gear-grid {
+    grid-template-columns: 1fr;
+  }
+  .gear-cell {
+    border-right: none;
+    border-bottom: 1px solid var(--line-light);
+  }
+  .gear-cell:last-child {
+    border-bottom: none;
+  }
+  .bay-tabs {
+    grid-template-columns: 1fr;
+  }
+  .bay-detail {
+    padding: 20px;
+  }
+  .prep-card {
+    padding: 22px 18px;
+  }
+  .cond-val {
+    font-size: 14px;
+  }
+  .chart-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
   }
 }
