@@ -498,7 +498,7 @@ button, input, select {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 34s linear infinite;
+  animation: marquee-scroll 17s linear infinite;
 }
 
 .marquee-viewport:hover .marquee-track {
@@ -1528,6 +1528,10 @@ button, input, select {
 
   .sponsor-header .mono-muted {
     display: none;
+  }
+
+  .marquee-track {
+    animation-duration: 13s;
   }
 
   .marquee-group {
