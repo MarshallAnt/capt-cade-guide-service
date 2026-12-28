@@ -199,9 +199,9 @@
           </div>
 
           <div class="filter-bar" role="tablist" aria-label="Filter catch photos by category">
-            <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">All Photos <span class="filter-count">(13)</span></button>
+            <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">All Photos <span class="filter-count">(8)</span></button>
             <button class="filter-btn" type="button" data-filter="redfish" role="tab" aria-selected="false">Redfish <span class="filter-count">(6)</span></button>
-            <button class="filter-btn" type="button" data-filter="trout" role="tab" aria-selected="false">Trophy Trout <span class="filter-count">(6)</span></button>
+            <button class="filter-btn" type="button" data-filter="trout" role="tab" aria-selected="false">Trophy Trout <span class="filter-count">(1)</span></button>
             <button class="filter-btn" type="button" data-filter="flats" role="tab" aria-selected="false">Flats &amp; Skiff <span class="filter-count">(1)</span></button>
           </div>
         </div>
@@ -212,15 +212,6 @@
               <img src="./images/bull-red-hold.jpg" alt="Angler holding a heavy bull redfish in Rockport marsh" loading="lazy">
               <figcaption class="catch-meta">
                 <span class="catch-tag">REDFISH</span>
-              </figcaption>
-            </button>
-          </figure>
-
-          <figure class="catch-card" data-category="trout" data-tag="Trophy Trout" data-caption="">
-            <button class="catch-trigger" type="button" aria-label="Open photo: Trophy speckled trout beside a Waterloo rod">
-              <img src="./images/trout-beside-rod.jpg" alt="Trophy speckled trout beside a Waterloo rod" loading="lazy">
-              <figcaption class="catch-meta">
-                <span class="catch-tag">TROPHY TROUT</span>
               </figcaption>
             </button>
           </figure>
@@ -237,15 +228,6 @@
           <figure class="catch-card is-wide" data-category="flats" data-tag="" data-caption="">
             <button class="catch-trigger" type="button" aria-label="Open photo: Angler wading waist-deep across South Texas grass flats">
               <img src="./images/wading-the-flats.jpg" alt="Angler wading waist-deep across South Texas grass flats" loading="lazy">
-            </button>
-          </figure>
-
-          <figure class="catch-card" data-category="trout" data-tag="Trophy Trout" data-caption="">
-            <button class="catch-trigger" type="button" aria-label="Open photo: Heavy speckled trout caught in Rockport marsh">
-              <img src="./images/speckled-trout-marsh-made.jpg" alt="Heavy speckled trout caught in Rockport marsh" loading="lazy">
-              <figcaption class="catch-meta">
-                <span class="catch-tag">TROPHY TROUT</span>
-              </figcaption>
             </button>
           </figure>
 
@@ -276,29 +258,11 @@
             </button>
           </figure>
 
-          <figure class="catch-card" data-category="trout" data-tag="Trophy Trout" data-caption="">
-            <button class="catch-trigger" type="button" aria-label="Open photo: Angler holding a big cold-front speckled trout">
-              <img src="./images/hooded-angler-trout.jpg" alt="Angler in hoodie holding a big cold-front speckled trout" loading="lazy">
-              <figcaption class="catch-meta">
-                <span class="catch-tag">TROPHY TROUT</span>
-              </figcaption>
-            </button>
-          </figure>
-
           <figure class="catch-card" data-category="redfish" data-tag="Redfish" data-caption="">
             <button class="catch-trigger" type="button" aria-label="Open photo: Capt. Cade wading with a stringer of redfish">
               <img src="./images/cade-stringer.jpg" alt="Capt. Cade wading with a stringer of redfish" loading="lazy">
               <figcaption class="catch-meta">
                 <span class="catch-tag">REDFISH</span>
-              </figcaption>
-            </button>
-          </figure>
-
-          <figure class="catch-card" data-category="trout" data-tag="Trophy Trout" data-caption="">
-            <button class="catch-trigger" type="button" aria-label="Open photo: Young angler holding a solid Rockport speckled trout">
-              <img src="./images/young-angler-trout.jpg" alt="Young angler holding a solid Rockport speckled trout" loading="lazy">
-              <figcaption class="catch-meta">
-                <span class="catch-tag">TROPHY TROUT</span>
               </figcaption>
             </button>
           </figure>
@@ -311,80 +275,70 @@
               </figcaption>
             </button>
           </figure>
-
-          <figure class="catch-card" data-category="trout" data-tag="Trophy Trout" data-caption="">
-            <button class="catch-trigger" type="button" aria-label="Open photo: Speckled trout on fish grip at dusk">
-              <img src="./images/trout-on-grip-dusk.jpg" alt="Speckled trout on fish grip at dusk on artificial lures" loading="lazy">
-              <figcaption class="catch-meta">
-                <span class="catch-tag">TROPHY TROUT</span>
-              </figcaption>
-            </button>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Photo Slide: new photos from Capt. Cade (horizontal swipe strip) -->
-    <section class="section section-white photo-slide-section" id="photos" aria-label="More photos from Capt. Cade">
-      <div class="container">
-        <div class="section-head section-head-split slide-head">
-          <div>
-            <span class="section-index">MORE FROM THE FLATS</span>
-            <h2 class="section-title">RECENT PHOTOS</h2>
-            <p class="section-sub">Swipe or use the arrows. Tap any photo to view it full-screen.</p>
-          </div>
-          <div class="slide-controls">
-            <button type="button" class="slide-arrow" id="slide-prev" aria-label="Previous photos" aria-controls="photo-slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
-            <button type="button" class="slide-arrow" id="slide-next" aria-label="Next photos" aria-controls="photo-slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
-          </div>
-        </div>
-
-        <div class="slide-wrap">
-        <div class="photo-slide" id="photo-slide" tabindex="0" aria-label="Recent photos, scrollable">
-          <figure class="slide-item" data-tag="" data-caption="">
-            <button class="slide-trigger" type="button" aria-label="Open photo: Angler holding a speckled trout with a soft plastic lure in its mouth under a cloudy sky">
-              <img src="./images/wade-angler-trout-cloudy-sky.jpg" alt="Angler holding a speckled trout with a soft plastic lure in its mouth under a cloudy sky" width="1536" height="2048" loading="lazy">
-            </button>
-          </figure>
-          <figure class="slide-item is-small" data-tag="" data-caption="">
-            <button class="slide-trigger" type="button" aria-label="Open photo: Angler wading with a bent rod on an overcast day">
-              <img src="./images/wade-angler-bent-rod.jpg" alt="Angler wading with a bent rod on an overcast day" width="627" height="468" loading="lazy">
-            </button>
-          </figure>
-          <figure class="slide-item" data-tag="" data-caption="">
-            <button class="slide-trigger" type="button" aria-label="Open photo: Black and white photo of an angler wading and working a fish into a landing net">
-              <img src="./images/wade-angler-landing-net-bw.jpg" alt="Black and white photo of an angler wading and working a fish into a landing net" width="1638" height="2047" loading="lazy">
-            </button>
-          </figure>
-          <figure class="slide-item is-small" data-tag="" data-caption="">
-            <button class="slide-trigger" type="button" aria-label="Open photo: Angler wading with a rod on a gray day, two more anglers in the background">
-              <img src="./images/wade-angler-gray-day.jpg" alt="Angler wading with a rod on a gray day, two more anglers in the background" width="627" height="468" loading="lazy">
-            </button>
-          </figure>
-          <figure class="slide-item" data-tag="" data-caption="">
-            <button class="slide-trigger" type="button" aria-label="Open photo: Black and white photo of two anglers looking closely at a speckled trout on a fish grip">
-              <img src="./images/two-anglers-trout-grip-bw.jpg" alt="Black and white photo of two anglers looking closely at a speckled trout on a fish grip" width="1638" height="2047" loading="lazy">
-            </button>
-          </figure>
-        </div>
         </div>
       </div>
     </section>
 
 
-    <section class="section section-salt client-trophy" id="client-trophy" aria-label="Clients on trophy trout">
+
+    <section class="section section-salt client-trophy" id="client-trophy" aria-label="Big trout">
       <div class="container">
         <div class="section-head">
-          <span class="section-index">CLIENTS ON TROPHY TROUT</span>
-          <h2 class="section-title">TROPHY SPECKLED TROUT, IN CLIENTS' HANDS.</h2>
-          <p class="section-sub">Capt. Cade consistently puts clients on trophy speckled trout.</p>
+          <span class="section-index">BIG TROUT</span>
+          <h2 class="section-title">BIG SPECKLED TROUT.</h2>
+          <p class="section-sub">Capt. Cade consistently puts clients on trophy speckled trout. These are big trout caught by Capt. Cade and his customers.</p>
         </div>
         <div class="client-trophy-grid">
           <figure class="client-trophy-photo">
-            <img src="./images/client-trophy-trout.jpg" alt="Client standing in the water holding a large speckled trout across his chest" width="1413" height="1800" loading="lazy">
+            <img src="./images/client-trophy-trout.jpg" alt="Client standing in the water holding a large speckled trout across his chest" loading="lazy">
           </figure>
           <figure class="client-trophy-photo">
             <img src="./images/clients-stringer.jpg" alt="Two clients holding a stringer of redfish and speckled trout" loading="lazy">
+          </figure>
+          <figure class="client-trophy-photo">
+            <img src="./images/young-angler-trout.jpg" alt="Young angler holding a large speckled trout" loading="lazy">
+          </figure>
+          <figure class="client-trophy-photo">
+            <img src="./images/golden-hour-trout.jpg" alt="Angler holding a speckled trout at golden hour" loading="lazy">
+          </figure>
+          <figure class="client-trophy-photo">
+            <img src="./images/hooded-angler-trout.jpg" alt="Angler holding a large speckled trout" loading="lazy">
+          </figure>
+          <figure class="client-trophy-photo">
+            <img src="./images/speckled-trout-marsh-made.jpg" alt="Angler holding a speckled trout" loading="lazy">
+          </figure>
+          <figure class="client-trophy-photo">
+            <img src="./images/trout-beside-rod.jpg" alt="Large speckled trout held beside a rod" loading="lazy">
+          </figure>
+          <figure class="client-trophy-photo">
+            <img src="./images/trout-on-grip-dusk.jpg" alt="Angler holding a speckled trout on a fish grip at dusk" loading="lazy">
+          </figure>
+          <figure class="client-trophy-photo">
+            <img src="./images/wade-angler-trout-cloudy-sky.jpg" alt="Angler holding a speckled trout under a cloudy sky" loading="lazy">
+          </figure>
+          <figure class="client-trophy-photo">
+            <img src="./images/two-anglers-trout-grip-bw.jpg" alt="Two anglers looking at a speckled trout on a fish grip" loading="lazy">
+          </figure>
+          <figure class="client-trophy-photo">
+            <img src="./images/trophy-trout-scale.jpg" alt="Angler holding a large speckled trout on a scale" loading="lazy">
+          </figure>
+          <figure class="client-trophy-photo">
+            <img src="./images/wade-angler-big-trout.jpg" alt="Capt. Cade holding a large speckled trout" loading="lazy">
+          </figure>
+          <figure class="client-trophy-photo">
+            <img src="./images/wade-angler-trout-on-grip.jpg" alt="Capt. Cade holding a large speckled trout on a fish grip" loading="lazy">
+          </figure>
+          <figure class="client-trophy-photo">
+            <img src="./images/wade-angler-trout-grip-scale.jpg" alt="Capt. Cade holding a large speckled trout on a scale" loading="lazy">
+          </figure>
+          <figure class="client-trophy-photo">
+            <img src="./images/wade-angler-trout-blue-sky.jpg" alt="Capt. Cade holding a speckled trout on a scale" loading="lazy">
+          </figure>
+          <figure class="client-trophy-photo">
+            <img src="./images/big-trout-mansfield.jpg" alt="Angler holding a large speckled trout" loading="lazy">
+          </figure>
+          <figure class="client-trophy-photo">
+            <img src="./images/big-trout-mansfield-2.jpg" alt="Angler holding a large speckled trout" loading="lazy">
           </figure>
         </div>
       </div>
@@ -1032,7 +986,66 @@
     </div>
   </section>
 
-  <!-- Tight Coastal Footer (Deep Hull Black #091118) -->
+
+    <!-- Photo Slide: new photos from Capt. Cade (horizontal swipe strip) -->
+    <section class="section section-white photo-slide-section" id="photos" aria-label="More photos from Capt. Cade">
+      <div class="container">
+        <div class="section-head section-head-split slide-head">
+          <div>
+            <span class="section-index">THE CATCH SCROLL</span>
+            <h2 class="section-title">CATCH SCROLL</h2>
+            <p class="section-sub">Swipe or use the arrows. Tap any photo to view it full-screen, or <a href="#gallery">open the catch wall</a>.</p>
+          </div>
+          <div class="slide-controls">
+            <button type="button" class="slide-arrow" id="slide-prev" aria-label="Previous photos" aria-controls="photo-slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+            <button type="button" class="slide-arrow" id="slide-next" aria-label="Next photos" aria-controls="photo-slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+          </div>
+        </div>
+
+        <div class="slide-wrap">
+        <div class="photo-slide" id="photo-slide" tabindex="0" aria-label="Recent photos, scrollable">
+          <figure class="slide-item is-small" data-tag="" data-caption="">
+            <button class="slide-trigger" type="button" aria-label="Open photo: Angler wading with a bent rod on an overcast day">
+              <img src="./images/wade-angler-bent-rod.jpg" alt="Angler wading with a bent rod on an overcast day" width="627" height="468" loading="lazy">
+            </button>
+          </figure>
+          <figure class="slide-item" data-tag="" data-caption="">
+            <button class="slide-trigger" type="button" aria-label="Open photo: Black and white photo of an angler wading and working a fish into a landing net">
+              <img src="./images/wade-angler-landing-net-bw.jpg" alt="Black and white photo of an angler wading and working a fish into a landing net" width="1638" height="2047" loading="lazy">
+            </button>
+          </figure>
+          <figure class="slide-item is-small" data-tag="" data-caption="">
+            <button class="slide-trigger" type="button" aria-label="Open photo: Angler wading with a rod on a gray day, two more anglers in the background">
+              <img src="./images/wade-angler-gray-day.jpg" alt="Angler wading with a rod on a gray day, two more anglers in the background" width="627" height="468" loading="lazy">
+            </button>
+          </figure>
+          <figure class="slide-item" data-tag="" data-caption="">
+            <button class="slide-trigger" type="button" aria-label="Open photo: Capt. Cade lifting a redfish out of the water">
+              <img src="./images/wade-angler-redfish-splash.jpg" alt="Capt. Cade lifting a redfish out of the water" loading="lazy">
+            </button>
+          </figure>
+          <figure class="slide-item" data-tag="" data-caption="">
+            <button class="slide-trigger" type="button" aria-label="Open photo: Young angler holding a redfish">
+              <img src="./images/young-angler-redfish.jpg" alt="Young angler holding a redfish" loading="lazy">
+            </button>
+          </figure>
+          <figure class="slide-item" data-tag="" data-caption="">
+            <button class="slide-trigger" type="button" aria-label="Open photo: Two anglers holding three redfish">
+              <img src="./images/two-anglers-three-reds.jpg" alt="Two anglers holding three redfish" loading="lazy">
+            </button>
+          </figure>
+          <figure class="slide-item" data-tag="" data-caption="">
+            <button class="slide-trigger" type="button" aria-label="Open photo: Anglers wading the flats at sunset with a boat nearby">
+              <img src="./images/sunset-waders-flats.jpg" alt="Anglers wading the flats at sunset with a boat nearby" loading="lazy">
+            </button>
+          </figure>
+
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tight Coastal Footer (Deep Hull Black #091118) -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
