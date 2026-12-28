@@ -2970,7 +2970,9 @@ button, input, select {
 
 @media (max-width: 760px) {
   .hero-video {
-    object-position: 30% 50%;
+    object-fit: contain;
+    object-position: center center;
+    background: #091118;
   }
 
   .video-band {
