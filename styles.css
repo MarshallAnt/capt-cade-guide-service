@@ -2154,7 +2154,7 @@ button, input, select {
 
   .hero-scrim {
     background:
-      linear-gradient(180deg, rgba(9, 17, 24, 0.72) 0%, rgba(9, 17, 24, 0.35) 38%, rgba(9, 17, 24, 0.92) 85%, rgba(9, 17, 24, 0.96) 100%);
+      linear-gradient(180deg, rgba(9, 17, 24, 0.42) 0%, rgba(9, 17, 24, 0.18) 32%, rgba(9, 17, 24, 0.62) 78%, rgba(9, 17, 24, 0.82) 100%);
   }
 
   .hero-content {
@@ -2357,5 +2357,719 @@ button, input, select {
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
+  }
+}
+
+/* ==========================================================================
+   Photo Slide (new photos, horizontal swipe strip)
+   ========================================================================== */
+
+.slide-head {
+  align-items: flex-end;
+}
+
+.slide-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.slide-arrow {
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--ink);
+  background: var(--hull);
+  color: var(--white-ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: var(--radius);
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.slide-arrow:hover:not(:disabled) {
+  background: var(--copper);
+  border-color: var(--copper);
+}
+
+.slide-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.slide-wrap {
+  position: relative;
+}
+
+.photo-slide {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 14px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-color: var(--copper) rgba(12, 22, 29, 0.08);
+  scrollbar-width: thin;
+}
+
+.photo-slide::-webkit-scrollbar {
+  height: 6px;
+}
+
+.photo-slide::-webkit-scrollbar-track {
+  background: rgba(12, 22, 29, 0.08);
+}
+
+.photo-slide::-webkit-scrollbar-thumb {
+  background: var(--copper);
+}
+
+.photo-slide:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 4px;
+}
+
+.slide-item {
+  margin: 0;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  background: var(--hull-2);
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.slide-trigger {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  height: 100%;
+}
+
+.slide-item img {
+  display: block;
+  height: 420px;
+  width: auto;
+  max-width: none;
+}
+
+/* Small 627x468 source photos stay at a modest size so they don't blur */
+.slide-item.is-small {
+  align-self: center;
+}
+
+.slide-item.is-small img {
+  height: 280px;
+}
+
+@media (max-width: 720px) {
+  .slide-item img {
+    height: 300px;
+  }
+  .slide-item.is-small img {
+    height: 210px;
+  }
+  .slide-head {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-slide {
+    scroll-behavior: auto;
+  }
+}
+
+/* ==========================================================================
+   Waterloo Boat (Capt. Cade's boat)
+   ========================================================================== */
+
+.waterloo-boat {
+  margin-top: 56px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line-light);
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.waterloo-title {
+  margin: 10px 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.4vw, 46px);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 0.98;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.waterloo-desc {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--slate);
+}
+
+.waterloo-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.waterloo-photo {
+  margin: 0;
+  background: var(--salt);
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.waterloo-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 627px;
+}
+
+@media (max-width: 860px) {
+  .waterloo-boat {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+/* ==========================================================================
+   Trip Rates
+   ========================================================================== */
+
+.rates-block {
+  background: var(--hull);
+  color: var(--white-ink);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-bottom: 40px;
+  border-top: 3px solid var(--copper);
+}
+
+.rates-title {
+  margin: 8px 0 22px;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.4vw, 46px);
+  font-weight: 800;
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+
+.rates-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line-dark);
+  border: 1px solid var(--line-dark);
+}
+
+.rate-cell {
+  background: var(--hull-2);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rate-amount {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--white-ink);
+}
+
+.rate-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #54D8CC;
+}
+
+.rates-book {
+  margin: 20px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--mist);
+}
+
+.rates-book a {
+  color: var(--white-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .rates-block {
+    padding: 24px 18px;
+  }
+  .rates-grid {
+    grid-template-columns: 1fr;
+  }
+  .rate-amount {
+    font-size: 46px;
+  }
+}
+
+/* ==========================================================================
+   Social Media
+   ========================================================================== */
+
+.social-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius);
+  color: var(--white-ink);
+  text-decoration: none;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.social-link:hover {
+  border-color: var(--copper);
+  background: var(--hull-3);
+}
+
+.social-link svg {
+  flex: 0 0 auto;
+  color: #54D8CC;
+}
+
+.social-name {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mist);
+}
+
+.social-handle {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.booking-social {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-dark);
+}
+
+.booking-social-label {
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--mist);
+}
+
+.booking-social .social-link {
+  padding: 8px 12px;
+}
+
+.booking-social .social-handle {
+  font-size: 18px;
+}
+
+.social-band {
+  background: var(--hull-2);
+  color: var(--white-ink);
+  border-top: 1px solid var(--line-dark);
+  padding: 56px 0;
+}
+
+.social-band-inner {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.social-band-title {
+  margin: 8px 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 3.6vw, 50px);
+  font-weight: 800;
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+
+.social-band-sub {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--mist);
+}
+
+.social-row-cards .social-link {
+  flex: 1 1 220px;
+  padding: 16px 18px;
+}
+
+.footer-social {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-dark);
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mist);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.footer-social a:hover {
+  color: var(--teal-bright);
+}
+
+.footer-social svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 860px) {
+  .social-band-inner {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+/* Captain local line, booking waters, Shoalwater 23 Cat boat media */
+.captain-local-line {
+  margin: 0;
+  padding: 12px 2px 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.booking-waters {
+  margin: -6px 0 18px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mist);
+}
+
+.boat-media {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+
+.boat-video {
+  height: 460px;
+  aspect-ratio: 720 / 1284;
+  background: #050a0f;
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.boat-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.boat-photos {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 860px) {
+  .boat-media {
+    grid-template-columns: 1fr;
+  }
+  .boat-video {
+    height: auto;
+    width: min(100%, 300px);
+    margin: 0 auto;
+  }
+  .boat-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.captain-portrait {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Fishing clip scroll */
+.clip-scroll-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.slide-arrow-dark {
+  border-color: rgba(246, 248, 249, 0.45);
+  background: var(--hull-3);
+}
+
+.clip-slide {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 14px;
+  margin-bottom: 28px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-color: var(--copper) rgba(246, 248, 249, 0.1);
+  scrollbar-width: thin;
+}
+
+.clip-slide::-webkit-scrollbar {
+  height: 6px;
+}
+
+.clip-slide::-webkit-scrollbar-track {
+  background: rgba(246, 248, 249, 0.1);
+}
+
+.clip-slide::-webkit-scrollbar-thumb {
+  background: var(--copper);
+}
+
+.clip-slide:focus-visible {
+  outline: 2px solid var(--teal-bright);
+  outline-offset: 4px;
+}
+
+.clip-slide .clip-item {
+  flex: 0 0 auto;
+  width: 320px;
+  scroll-snap-align: start;
+}
+
+.motion-layout-log {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 720px) {
+  .clip-slide .clip-item {
+    width: 250px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clip-slide {
+    scroll-behavior: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .clip-scroll-head {
+    flex-wrap: wrap;
+  }
+}
+
+/* ==========================================================================
+   Background video hero + full-width fishing video bands (page breaks)
+   ========================================================================== */
+
+.hero-video {
+  display: block;
+  object-fit: cover;
+  object-position: 38% 50%;
+  background: var(--hull) url("./videos/shoalwater-23-cat-poster.jpg") 38% 50% / cover no-repeat;
+}
+
+.video-band {
+  position: relative;
+  width: 100%;
+  height: clamp(440px, 68vh, 680px);
+  overflow: hidden;
+  background: var(--hull);
+}
+
+.video-band-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.video-band-2 .video-band-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.band-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  object-fit: cover;
+  object-position: 50% 50%;
+  background: var(--hull);
+}
+
+.video-band-2 .band-video {
+  border-left: 3px solid var(--hull);
+}
+
+.video-band-2 .band-video:first-child {
+  border-left: 0;
+}
+
+.video-band-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(9, 17, 24, 0.42) 0%, rgba(9, 17, 24, 0.06) 22%, rgba(9, 17, 24, 0.06) 78%, rgba(9, 17, 24, 0.42) 100%);
+}
+
+/* Per-clip framing so the angler and fish stay in the cropped band */
+.band-clip-1 { object-position: 50% 58%; }
+.band-clip-2 { object-position: 50% 55%; }
+.band-clip-3 { object-position: 50% 48%; }
+.band-clip-4 { object-position: 50% 55%; }
+.band-clip-5 { object-position: 50% 48%; }
+.band-clip-6 { object-position: 50% 46%; }
+.band-clip-7 { object-position: 50% 46%; }
+
+@media (max-width: 760px) {
+  .hero-video {
+    object-position: 30% 50%;
+  }
+
+  .video-band {
+    height: auto;
+  }
+
+  .video-band-grid,
+  .video-band-2 .video-band-grid {
+    position: relative;
+    inset: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .band-video {
+    height: min(72svh, 600px);
+  }
+
+  .video-band-2 .band-video {
+    border-left: 0;
+  }
+
+  .video-band-2 .band-video + .band-video {
+    border-top: 3px solid var(--hull);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-video {
+    /* JS pauses playback; the poster stays visible */
+  }
+}
+
+.video-band-3 .video-band-grid {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.video-band-3 .band-video {
+  border-left: 3px solid var(--hull);
+}
+
+.video-band-3 .band-video:first-child {
+  border-left: 0;
+}
+
+.trip-card .trip-client-line {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+
+@media (max-width: 760px) {
+  .video-band-3 .video-band-grid {
+    grid-template-columns: 1fr;
+  }
+  .video-band-3 .band-video {
+    border-left: 0;
+  }
+  .video-band-3 .band-video + .band-video {
+    border-top: 3px solid var(--hull);
+  }
+}
+
+.client-trophy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.client-trophy-photo {
+  margin: 0;
+  background: var(--hull);
+  border: 1px solid var(--line-light);
+  overflow: hidden;
+}
+
+.client-trophy-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.captain-photos {
+  grid-template-columns: 1fr;
+  max-width: 420px;
+  justify-self: end;
+}
+
+@media (max-width: 760px) {
+  .client-trophy-grid {
+    grid-template-columns: 1fr;
+  }
+  .captain-photos {
+    max-width: none;
+    justify-self: stretch;
   }
 }

@@ -86,8 +86,17 @@
       lbImg.src = img.getAttribute("src") || "";
       lbImg.alt = img.getAttribute("alt") || "";
     }
-    if (lbTag) lbTag.textContent = card.getAttribute("data-tag") || "CATCH";
-    if (lbText) lbText.textContent = card.getAttribute("data-caption") || "";
+    var tag = card.getAttribute("data-tag") || "";
+    var caption = card.getAttribute("data-caption") || "";
+    // Captions only on fish photos; non-fish photos show just the counter.
+    if (lbTag) {
+      lbTag.textContent = tag;
+      lbTag.hidden = !tag;
+    }
+    if (lbText) {
+      lbText.textContent = caption;
+      lbText.hidden = !caption;
+    }
     if (lbCounter) lbCounter.textContent = pad2(currentIndex + 1) + " / " + pad2(currentList.length);
   }
 
@@ -114,6 +123,53 @@
       openLightbox(card);
     });
   });
+
+  // Photo slide items open the same lightbox, browsing only the slide photos.
+  var slideItems = Array.prototype.slice.call(document.querySelectorAll(".slide-item"));
+  slideItems.forEach(function (item) {
+    var trigger = item.querySelector(".slide-trigger");
+    if (!trigger) return;
+    trigger.addEventListener("click", function () {
+      if (!lightbox) return;
+      currentList = slideItems;
+      var idx = slideItems.indexOf(item);
+      renderLightbox(idx < 0 ? 0 : idx);
+      lightbox.hidden = false;
+      document.body.style.overflow = "hidden";
+    });
+  });
+
+  // Horizontal photo slide arrows (same interaction as the Web Rose strips)
+  var slideTrack = document.getElementById("photo-slide");
+  var slidePrev = document.getElementById("slide-prev");
+  var slideNext = document.getElementById("slide-next");
+  if (slideTrack && slidePrev && slideNext) {
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function slideStep() {
+      var first = slideTrack.querySelector(".slide-item");
+      var gap = parseFloat(getComputedStyle(slideTrack).columnGap || getComputedStyle(slideTrack).gap) || 14;
+      var w = first ? first.getBoundingClientRect().width + gap : slideTrack.clientWidth * 0.8;
+      var count = Math.max(1, Math.floor(slideTrack.clientWidth / w));
+      return w * count;
+    }
+    function scrollSlide(dir) {
+      slideTrack.scrollBy({ left: dir * slideStep(), behavior: reduceMotion ? "auto" : "smooth" });
+    }
+    function syncSlideArrows() {
+      var max = slideTrack.scrollWidth - slideTrack.clientWidth;
+      slidePrev.disabled = slideTrack.scrollLeft <= 2;
+      slideNext.disabled = slideTrack.scrollLeft >= max - 2;
+    }
+    slidePrev.addEventListener("click", function () { scrollSlide(-1); });
+    slideNext.addEventListener("click", function () { scrollSlide(1); });
+    slideTrack.addEventListener("scroll", syncSlideArrows, { passive: true });
+    window.addEventListener("resize", syncSlideArrows);
+    slideTrack.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); scrollSlide(-1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); scrollSlide(1); }
+    });
+    syncSlideArrows();
+  }
 
   if (lbClose) lbClose.addEventListener("click", closeLightbox);
   if (lbPrev) lbPrev.addEventListener("click", function () { renderLightbox(currentIndex - 1); });
@@ -143,6 +199,43 @@
     if (e.key === "ArrowRight") renderLightbox(currentIndex + 1);
   });
 
+  // Horizontal scroll strips with arrows (photo slide + fishing clips)
+  function initScrollStrip(trackId, prevId, nextId, itemSelector) {
+    var track = document.getElementById(trackId);
+    var prev = document.getElementById(prevId);
+    var next = document.getElementById(nextId);
+    if (!track || !prev || !next) return;
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function step() {
+      var first = track.querySelector(itemSelector);
+      var gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 14;
+      var w = first ? first.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
+      var count = Math.max(1, Math.floor(track.clientWidth / w));
+      return w * count;
+    }
+    function scrollByDir(dir) {
+      track.scrollBy({ left: dir * step(), behavior: reduceMotion ? "auto" : "smooth" });
+    }
+    function sync() {
+      var max = track.scrollWidth - track.clientWidth;
+      var fits = max <= 2;
+      prev.disabled = fits || track.scrollLeft <= 2;
+      next.disabled = fits || track.scrollLeft >= max - 2;
+    }
+    prev.addEventListener("click", function () { scrollByDir(-1); });
+    next.addEventListener("click", function () { scrollByDir(1); });
+    track.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    window.addEventListener("load", sync);
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); scrollByDir(-1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); scrollByDir(1); }
+    });
+    sync();
+  }
+
+  // Fishing clips are no longer a scroll; they play as full-width background bands.
+
   // 4. Live SMS Booking Builder
   var tripEl = document.getElementById("trip-focus");
   var groupEl = document.getElementById("group-size");
@@ -160,7 +253,7 @@
 
     var msg = "Hey Capt. Cade, looking to book a " + trip + " trip for " + group;
     if (date) msg += " around " + date;
-    msg += ". What open dates and rates do you have?";
+    msg += ". What open dates do you have?";
     if (notes) msg += " Notes: " + notes;
     return msg;
   }
@@ -412,3 +505,30 @@
     });
   })();
 })();
+
+  // Background videos (hero + full-width bands): honor prefers-reduced-motion by pausing on the poster frame.
+  (function () {
+    var vids = Array.prototype.slice.call(document.querySelectorAll("video.bg-video"));
+    if (!vids.length || !window.matchMedia) return;
+    var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function apply() {
+      vids.forEach(function (v) {
+        if (mq.matches) {
+          v.autoplay = false;
+          v.pause();
+          try { v.currentTime = 0; } catch (e) {}
+        } else {
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        }
+      });
+    }
+    vids.forEach(function (v) {
+      v.muted = true;
+      if (v.readyState >= 1) return;
+      v.addEventListener("loadedmetadata", function () { if (mq.matches) { v.pause(); try { v.currentTime = 0; } catch (e) {} } }, { once: true });
+    });
+    apply();
+    if (mq.addEventListener) mq.addEventListener("change", apply);
+    else if (mq.addListener) mq.addListener(apply);
+  })();
