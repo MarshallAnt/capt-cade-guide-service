@@ -2910,9 +2910,16 @@ button, input, select {
 
 .hero-video {
   display: block;
-  object-fit: cover;
-  object-position: 38% 50%;
-  background: var(--hull) url("./videos/shoalwater-23-cat-poster.jpg") 38% 50% / cover no-repeat;
+  object-fit: contain;
+  object-position: right center;
+  background: transparent;
+}
+.hero-media {
+  background: #091118;
+}
+/* Keep the headline readable on the left without darkening the boat on the right. */
+.hero-scrim {
+  background: linear-gradient(90deg, rgba(9, 17, 24, 0.94) 0%, rgba(9, 17, 24, 0.78) 46%, rgba(9, 17, 24, 0.18) 60%, rgba(9, 17, 24, 0) 68%);
 }
 
 .video-band {
@@ -2969,9 +2976,33 @@ button, input, select {
 .band-clip-7 { object-position: 50% 46%; }
 
 @media (max-width: 760px) {
+  .hero {
+    min-height: 0;
+  }
+  .hero-media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    margin-top: 72px;
+    background: #091118;
+  }
   .hero-video {
+    position: relative;
+    display: block;
+    width: min(100%, calc((100svh - 72px) * 720 / 1284));
+    height: auto;
+    aspect-ratio: 720 / 1284;
+    margin-left: auto;
+    margin-right: auto;
     object-fit: contain;
     object-position: center center;
+    background: #091118;
+  }
+  .hero-scrim {
+    background: linear-gradient(180deg, rgba(9, 17, 24, 0.08) 0%, rgba(9, 17, 24, 0) 72%, rgba(9, 17, 24, 0.28) 100%);
+  }
+  .hero-content {
+    padding-top: 22px;
     background: #091118;
   }
 
@@ -3073,5 +3104,39 @@ button, input, select {
   .captain-photos {
     max-width: none;
     justify-self: stretch;
+  }
+}
+
+
+/* Vertical drone clip: stack it above the headline on narrower screens so the boat stays fully visible. */
+@media (max-width: 980px) {
+  .hero {
+    min-height: 0;
+  }
+  .hero-media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    margin-top: 72px;
+    background: #091118;
+  }
+  .hero-video {
+    position: relative;
+    display: block;
+    width: min(100%, calc((100svh - 72px) * 720 / 1284));
+    height: auto;
+    aspect-ratio: 720 / 1284;
+    margin-left: auto;
+    margin-right: auto;
+    object-fit: contain;
+    object-position: center center;
+    background: #091118;
+  }
+  .hero-scrim {
+    background: linear-gradient(180deg, rgba(9, 17, 24, 0.08) 0%, rgba(9, 17, 24, 0) 72%, rgba(9, 17, 24, 0.28) 100%);
+  }
+  .hero-content {
+    padding-top: 22px;
+    background: #091118;
   }
 }
