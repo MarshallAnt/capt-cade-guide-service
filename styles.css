@@ -2910,16 +2910,15 @@ button, input, select {
 
 .hero-video {
   display: block;
-  object-fit: contain;
-  object-position: right center;
-  background: transparent;
+  object-fit: cover;
+  object-position: 50% 42%;
+  background: var(--hull) url("./videos/shoalwater-23-cat-poster.jpg") 50% 42% / cover no-repeat;
 }
-.hero-media {
-  background: #091118;
-}
-/* Keep the headline readable on the left without darkening the boat on the right. */
+/* Full-bleed first boat clip behind the headline. Left side stays dark enough to read. */
 .hero-scrim {
-  background: linear-gradient(90deg, rgba(9, 17, 24, 0.94) 0%, rgba(9, 17, 24, 0.78) 46%, rgba(9, 17, 24, 0.18) 60%, rgba(9, 17, 24, 0) 68%);
+  background:
+    linear-gradient(90deg, rgba(9, 17, 24, 0.86) 0%, rgba(9, 17, 24, 0.62) 38%, rgba(9, 17, 24, 0.22) 68%, rgba(9, 17, 24, 0.12) 100%),
+    linear-gradient(180deg, rgba(9, 17, 24, 0.48) 0%, rgba(9, 17, 24, 0.06) 36%, rgba(9, 17, 24, 0.55) 100%);
 }
 
 .video-band {
@@ -2976,34 +2975,11 @@ button, input, select {
 .band-clip-7 { object-position: 50% 46%; }
 
 @media (max-width: 760px) {
-  .hero {
-    min-height: 0;
-  }
-  .hero-media {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    margin-top: 72px;
-    background: #091118;
-  }
   .hero-video {
-    position: relative;
-    display: block;
-    width: min(100%, calc((100svh - 72px) * 720 / 1284));
-    height: auto;
-    aspect-ratio: 720 / 1284;
-    margin-left: auto;
-    margin-right: auto;
-    object-fit: contain;
-    object-position: center center;
-    background: #091118;
-  }
-  .hero-scrim {
-    background: linear-gradient(180deg, rgba(9, 17, 24, 0.08) 0%, rgba(9, 17, 24, 0) 72%, rgba(9, 17, 24, 0.28) 100%);
-  }
-  .hero-content {
-    padding-top: 22px;
-    background: #091118;
+    object-fit: cover;
+    object-position: 48% 42%;
+    transform: scale(1.35) translateY(-16%);
+    transform-origin: 50% 30%;
   }
 
   .video-band {
@@ -3108,35 +3084,3 @@ button, input, select {
 }
 
 
-/* Vertical drone clip: stack it above the headline on narrower screens so the boat stays fully visible. */
-@media (max-width: 980px) {
-  .hero {
-    min-height: 0;
-  }
-  .hero-media {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    margin-top: 72px;
-    background: #091118;
-  }
-  .hero-video {
-    position: relative;
-    display: block;
-    width: min(100%, calc((100svh - 72px) * 720 / 1284));
-    height: auto;
-    aspect-ratio: 720 / 1284;
-    margin-left: auto;
-    margin-right: auto;
-    object-fit: contain;
-    object-position: center center;
-    background: #091118;
-  }
-  .hero-scrim {
-    background: linear-gradient(180deg, rgba(9, 17, 24, 0.08) 0%, rgba(9, 17, 24, 0) 72%, rgba(9, 17, 24, 0.28) 100%);
-  }
-  .hero-content {
-    padding-top: 22px;
-    background: #091118;
-  }
-}
